@@ -1,0 +1,2045 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Agentic OS Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap">
+<style>
+/* Agentic OS Search — Orchevo Product Design Guidelines v1.1 skin (matches Investigation Intelligence) */
+:root{
+  --bg:#FFFFFF; --side:#F8FAFC; --surface:#FFFFFF; --sunk:#F9FAFB; --hover:#F3F4F6;
+  --fg:#111827; --fg2:#4B5563; --fg3:#6B7280; --line:#E5E7EB; --line2:#D1D5DB;
+  --accent:#3B62F0; --accent-h:#2F51D6; --accent-soft:#EEF2FF; --accent-fg:#3B62F0; --user:#EEF2FF; --dis:#C7D2FE;
+  --ok:#047857; --ok-s:#DCFCE7; --warn:#B45309; --warn-s:#FEF3C7;
+  --bad:#B91C1C; --bad-s:#FEE2E2; --neu:#4B5563; --neu-s:#F3F4F6; --danger:#EF4444;
+  --c1:#3B62F0; --c2:#10B981; --c3:#F59E0B; --c4:#EF4444; --c5:#9CA3AF;
+  --scrim:rgba(15,23,42,.45);
+  --e1:0 1px 2px rgba(16,24,40,.05);
+  --shadow:0 4px 12px rgba(16,24,40,.08);
+  --e3:0 12px 32px rgba(16,24,40,.12);
+  --r-sm:4px; --r-md:6px; --r-lg:8px; --r-xl:12px;
+  --fast:120ms; --base:200ms;
+  --head:"Noto Sans","Noto Sans Telugu","Noto Sans Devanagari",Inter,system-ui,sans-serif;
+  --serif:var(--head);
+  --sans:Inter,"Noto Sans Telugu","Noto Sans Devanagari",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F172A; --side:#0B1220; --surface:#111827; --sunk:#1A2333; --hover:#1F2937;
+  --fg:#F9FAFB; --fg2:#E5E7EB; --fg3:#9CA3AF; --line:rgba(255,255,255,.11); --line2:rgba(255,255,255,.16);
+  --accent:#6B8BF5; --accent-h:#839EF7; --accent-soft:rgba(107,139,245,.16); --accent-fg:#9DB3F9; --user:rgba(107,139,245,.16); --dis:#34457A;
+  --ok:#34D399; --ok-s:rgba(52,211,153,.12); --warn:#FBBF24; --warn-s:rgba(251,191,36,.12);
+  --bad:#F87171; --bad-s:rgba(248,113,113,.12); --neu:#D1D5DB; --neu-s:rgba(255,255,255,.06); --danger:#F87171;
+  --c1:#6B8BF5; --c2:#34D399; --c3:#FBBF24; --c4:#F87171; --c5:#9CA3AF;
+  --scrim:rgba(0,0,0,.6); --e1:0 1px 2px rgba(0,0,0,.3); --shadow:0 4px 12px rgba(0,0,0,.4); --e3:0 12px 32px rgba(0,0,0,.5);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F172A; --side:#0B1220; --surface:#111827; --sunk:#1A2333; --hover:#1F2937;
+  --fg:#F9FAFB; --fg2:#E5E7EB; --fg3:#9CA3AF; --line:rgba(255,255,255,.11); --line2:rgba(255,255,255,.16);
+  --accent:#6B8BF5; --accent-h:#839EF7; --accent-soft:rgba(107,139,245,.16); --accent-fg:#9DB3F9; --user:rgba(107,139,245,.16); --dis:#34457A;
+  --ok:#34D399; --ok-s:rgba(52,211,153,.12); --warn:#FBBF24; --warn-s:rgba(251,191,36,.12);
+  --bad:#F87171; --bad-s:rgba(248,113,113,.12); --neu:#D1D5DB; --neu-s:rgba(255,255,255,.06); --danger:#F87171;
+  --c1:#6B8BF5; --c2:#34D399; --c3:#FBBF24; --c4:#F87171; --c5:#9CA3AF;
+  --scrim:rgba(0,0,0,.6); --e1:0 1px 2px rgba(0,0,0,.3); --shadow:0 4px 12px rgba(0,0,0,.4); --e3:0 12px 32px rgba(0,0,0,.5);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent-fg)}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4{font-family:var(--head)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--fg);color:var(--bg);padding:8px 12px;border-radius:var(--r-md)}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:.82em}
+.hint{color:var(--fg3);font-size:.8125rem}
+.err{color:var(--bad);font-size:.8125rem}
+[hidden]{display:none!important}
+
+/* icons: Lucide line, 1.5px, currentColor, no motion */
+svg[stroke-width="1.5"] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}
+
+/* layout */
+.app{display:flex;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:hidden}
+.side{width:268px;flex:none;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 10px;gap:2px;overflow-y:auto}
+.app:not(.side-open) .side{display:none}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--bg)}
+.scrim{display:none}
+
+/* sidebar */
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px}
+.mark{width:32px;height:32px;border-radius:var(--r-lg);background:#111827;color:#fff;display:grid;place-items:center;flex:none}
+:root[data-theme="dark"] .mark{background:#F9FAFB;color:#111827}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mark{background:#F9FAFB;color:#111827}}
+.brand .bt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.brand .bt strong,.brand strong{font:600 15px/1.25 var(--head);color:var(--fg)}
+.brand .bt small{font-size:12px;color:var(--fg3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:34px;height:34px;border-radius:var(--r-md);border:0;background:transparent;color:var(--fg2);display:grid;place-items:center;flex:none;position:relative;transition:background-color var(--fast),color var(--fast)}
+.ib:hover{background:var(--hover);color:var(--fg)}
+.nv{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:var(--r-md);background:transparent;text-align:left;font-size:14px;color:var(--fg);position:relative;transition:background-color var(--fast),color var(--fast)}
+.nv:hover{background:var(--hover)}
+.nv svg{color:var(--fg3);flex:none}
+.nv .ct{margin-left:auto;min-width:22px;height:20px;padding:0 6px;border-radius:var(--r-sm);background:var(--accent-soft);color:var(--accent-fg);font:600 11px/20px var(--sans);text-align:center}
+.nv.new{border:0;background:transparent;margin-bottom:6px;font-weight:500}
+.nv.new svg{color:var(--fg2)}
+.nv.new:hover{background:var(--hover)}
+.nv.new+*{margin-top:0}
+.nv[aria-current="page"]{background:var(--accent-soft);color:var(--accent-fg);font-weight:600}
+.nv[aria-current="page"]::before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+.nv[aria-current="page"] svg,.nv[aria-current="page"] .rc{color:var(--accent-fg)}
+.sl{display:flex;align-items:center;gap:7px;font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);padding:18px 10px 8px}
+.sl svg{color:var(--fg3)}
+.rgrp+.rgrp .sl{padding-top:12px}
+.rc{font-size:13px;color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.nv:hover .rc{color:var(--fg)}
+.ri{gap:10px;padding:6px 10px}
+.ric{width:20px;height:20px;display:grid;place-items:center;color:var(--fg3);flex:none}
+.ri.cur .ric{color:var(--accent-fg)}
+.live{width:7px;height:7px;border-radius:50%;background:var(--ok);margin-left:auto;flex:none}
+.eyeic{display:grid;place-items:center;width:20px;height:20px;flex:none;color:var(--fg3)}
+.nv-watch[aria-current="page"] .eyeic{color:var(--accent-fg)}
+.nv-watch.bump .ct{background:var(--accent);color:#fff}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+.me{display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:var(--r-md)}
+.av{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.me div{min-width:0;line-height:1.3}
+.me strong{display:block;font:600 14px/1.3 var(--head)}
+.me div span{display:block;font-size:12px;color:var(--fg3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av.photo{background:#D9E4F4;overflow:visible;width:36px;height:36px;position:relative;border:0;padding:0;cursor:pointer;box-shadow:0 0 0 2px var(--side),0 0 0 3px var(--line)}
+.av.photo>svg,.av.photo>img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.av.photo .cam{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;border:2px solid var(--side);opacity:0;transition:opacity var(--fast)}
+.av.photo:hover .cam,.av.photo:focus-visible .cam{opacity:1}
+
+/* top bar */
+.top{height:64px;flex:none;display:flex;align-items:center;gap:6px;padding:0 16px 0 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+.top h1{font:600 18px/1.3 var(--head);display:flex;align-items:center;gap:12px;min-width:0;color:var(--fg)}
+.top h1 small{font:500 13px/1 var(--sans);color:var(--fg3);white-space:nowrap;padding-left:12px;border-left:1px solid var(--line)}
+.top .sp{flex:1}
+.top h1{flex:0 1 auto;overflow:hidden}
+.top h1 .ttl{min-width:0}
+.badge{position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--accent);color:#fff;border:2px solid var(--bg);font-size:9px;font-weight:700;line-height:12px;text-align:center}
+[data-tip]{position:relative}
+[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#111827;color:#fff;font:500 12px/1 var(--sans);padding:6px 9px;border-radius:var(--r-md);white-space:nowrap;z-index:90;pointer-events:none;opacity:0;transition:opacity var(--fast)}
+[data-tip]:hover::after,[data-tip]:focus-visible::after,[data-tip].tip-on::after{opacity:1}
+.tip-r[data-tip]::after{left:auto;right:0;transform:none}
+.tip-up[data-tip]::after{top:auto;bottom:calc(100% + 8px);left:0;transform:none}
+.ttl{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;font:inherit;padding:4px 8px;margin-left:-8px;border-radius:var(--r-md);max-width:min(52vw,420px);color:var(--fg)}
+.ttl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ttl svg{color:var(--fg3);flex:none}
+.ttl:hover{background:var(--hover)}
+.ttl-in{font:600 16px var(--head);height:34px;padding:0 8px;margin-left:-8px;border:1px solid var(--accent);border-radius:var(--r-md);background:var(--surface);color:var(--fg);outline:0;box-shadow:0 0 0 3px var(--accent-soft);width:min(52vw,300px)}
+[data-logout]:hover{color:var(--bad);background:var(--bad-s)}
+.lwrap{position:relative}
+.lbtn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:13px;font-weight:500;margin-right:6px;transition:background-color var(--fast),border-color var(--fast)}
+.lbtn:hover{background:var(--hover)}
+.lbtn svg{color:var(--fg2)}
+.lbtn[aria-expanded="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.lbtn[aria-expanded="true"] svg:last-child{transform:rotate(180deg)}
+.lmenu{position:absolute;right:6px;top:42px;min-width:190px;list-style:none;margin:0;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);z-index:40;animation:fade var(--base) ease-out both}
+.lmenu button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:var(--r-md);background:transparent;font-size:14px;text-align:left}
+.lmenu button:hover{background:var(--hover)}
+.lmenu button[aria-selected="true"]{font-weight:600;color:var(--accent-fg);background:var(--accent-soft)}
+.lmenu button svg{margin-left:auto;color:var(--accent-fg)}
+.lcode{width:28px;height:22px;border-radius:var(--r-sm);background:var(--hover);display:grid;place-items:center;font:600 11px var(--mono);color:var(--fg2);flex:none}
+@media (max-width:640px){.lbtn span{display:none}.lbtn{padding:0 8px}}
+
+/* scroll area */
+.scroll{flex:1;overflow-y:auto;min-height:0}
+.col{max-width:760px;margin:0 auto;padding:24px 24px 40px}
+
+/* hero */
+.hero{min-height:100%;display:flex;flex-direction:column;justify-content:center;max-width:760px;margin:0 auto;padding:24px 24px 40px}
+.hero-mark{width:52px;height:52px;border-radius:var(--r-xl);margin:0 auto 20px;background:#111827;color:#fff;display:grid;place-items:center}
+:root[data-theme="dark"] .hero-mark{background:#F9FAFB;color:#111827}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero-mark{background:#F9FAFB;color:#111827}}
+.hero h2{font:600 clamp(1.6rem,3.4vw,2rem)/1.25 var(--head);text-align:center;letter-spacing:-.015em;text-wrap:balance;color:var(--fg)}
+.hero h2 .nm{color:var(--accent)}
+.hero .sub{text-align:center;color:var(--fg3);margin:10px auto 26px;max-width:520px;font-size:15px}
+.sugbar{display:flex;justify-content:center;margin-top:16px}
+.sugbar+.sugs{margin-top:12px}
+.sugt{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--surface);color:var(--fg2);font-size:13px;font-weight:500;transition:background-color var(--fast),color var(--fast)}
+.sugt:hover{background:var(--hover);color:var(--fg)}
+.sugt[aria-expanded="true"] svg:last-child{transform:rotate(180deg)}
+.sugs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.sug{display:flex;gap:14px;align-items:center;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);font-size:13px;color:var(--fg);transition:border-color var(--fast),background-color var(--fast),box-shadow var(--base)}
+.sug:hover{border-color:var(--accent);box-shadow:var(--e1)}
+.sug>svg{box-sizing:content-box;padding:8px;border-radius:var(--r-lg);background:var(--accent-soft);color:var(--accent-fg);flex:none}
+.sug b{display:block;font:600 14px/1.35 var(--head);color:var(--fg);margin-bottom:2px}
+.sug span{color:var(--fg3)}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px}
+.stat{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--fg2);height:30px;padding:0 12px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line);transition:border-color var(--fast),background-color var(--fast)}
+.stat:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-fg)}
+.stat b{min-width:22px;height:20px;padding:0 6px;border-radius:var(--r-sm);background:var(--accent-soft);color:var(--accent-fg);font:600 12px/20px var(--sans);text-align:center}
+
+/* composer */
+.cwrap{flex:none;padding:0 16px 14px;position:relative}
+.cwrap::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:28px;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}
+.composer{width:100%;max-width:760px;margin:0 auto;border:1px solid var(--line);border-radius:var(--r-xl);background:var(--surface);box-shadow:var(--shadow);padding:8px;display:flex;align-items:center;gap:6px;transition:border-color var(--fast),box-shadow var(--base)}
+.composer:focus-within{border-color:var(--accent)!important;box-shadow:0 0 0 3px var(--accent-soft),var(--shadow)!important}
+.composer.bad{border-color:var(--danger);box-shadow:0 0 0 3px var(--bad-s)}
+#inp{flex:1;min-width:0;border:0;outline:0;resize:none;background:transparent;padding:9px 6px;max-height:200px;line-height:1.5;font-size:15px}
+#inp::placeholder{color:var(--fg3)}
+.composer .mic{width:36px;height:36px;border-radius:var(--r-md);position:relative}
+.composer .mic::after{}
+.composer .mic:hover{color:var(--accent-fg);background:var(--accent-soft)}
+.composer .mic+textarea{border-left:1px solid var(--line);margin-left:4px;padding-left:12px}
+.send{width:36px;height:36px;border-radius:var(--r-md);border:0;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none;transition:background-color var(--fast)}
+.send:hover{background:var(--accent-h)}
+.send.idle{background:var(--dis);color:#fff}
+.send[data-tip]::after,.composer .mic[data-tip]::after{top:auto;bottom:calc(100% + 8px)}
+.cmeta{max-width:760px;margin:6px auto 0;text-align:center;font-size:12px;color:var(--fg3)}
+.cmeta .err{display:block;margin-bottom:2px}
+.cmeta strong{font-weight:600;color:var(--fg2)}
+
+/* messages */
+.turn{margin-top:28px}
+.turn:first-child{margin-top:4px}
+.turn.rise{animation:rise .25s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.mu{display:flex;justify-content:flex-end}
+.bubble{background:var(--user);color:var(--fg);border-radius:var(--r-xl) var(--r-xl) var(--r-sm) var(--r-xl);padding:10px 16px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:15px}
+.ma{display:flex;gap:14px}
+.ma .mark{width:30px;height:30px;margin-top:0;border-radius:50%}
+.ab{flex:1;min-width:0}
+.ah{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-bottom:10px}
+.ah h3{font:600 16px/1.35 var(--head);color:var(--fg)}
+.lead{margin-bottom:12px;font-size:15px;line-height:1.65;color:var(--fg)}
+.thinking{color:var(--fg2);display:flex;align-items:center;gap:10px;padding-top:4px;font-size:14px}
+.dots{display:inline-flex;gap:4px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pl 1.2s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes pl{0%,100%{opacity:.25}50%{opacity:1}}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pl 1s ease-in-out infinite}
+.shim{color:var(--fg2)}
+.stepc{font:500 12px var(--mono);color:var(--fg3);margin-left:auto}
+
+/* badges (radius sm, tinted) */
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:var(--r-sm);white-space:nowrap;line-height:1.3}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.t-f{color:var(--ok);background:var(--ok-s)} .t-p{color:var(--warn);background:var(--warn-s)}
+.t-n{color:var(--neu);background:var(--neu-s)} .t-r{color:var(--bad);background:var(--bad-s)}
+.t-u{color:var(--accent-fg);background:var(--accent-soft)}
+
+/* cards + tables */
+.box{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;overflow-x:auto;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+.kv th{width:40%;text-align:left;font-weight:400;color:var(--fg3);padding:10px 16px;vertical-align:top;font-size:13px}
+.kv td{padding:10px 16px;vertical-align:top;font-weight:500;color:var(--fg)}
+.kv tr+tr{border-top:1px solid var(--line)}
+.kv tr:hover td,.kv tr:hover th{background:var(--sunk)}
+.dt th{text-align:left;font:600 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--fg3);padding:11px 16px;background:var(--sunk)}
+.dt td{padding:10px 16px;border-top:1px solid var(--line)}
+.dt tr:hover td{background:var(--sunk)}
+.cap{font:600 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--fg3);margin:18px 0 8px}
+.call{margin-top:12px;padding:10px 14px;border-radius:var(--r-lg);font-size:14px;display:flex;gap:10px;border:1px solid transparent}
+.call svg{flex:none;margin-top:2px}
+.call.gap{background:var(--warn-s);border-color:color-mix(in srgb,var(--warn) 25%,transparent)} .call.gap svg{color:var(--warn)}
+.call.note{background:var(--sunk);border-color:var(--line)} .call.note svg{color:var(--fg3)}
+.call.upd{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,transparent)} .call.upd svg{color:var(--accent-fg)}
+.hlr td,.hlr th{background:var(--accent-soft)!important}
+
+/* answer actions */
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:14px}
+.ac{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:var(--r-md);border:0;background:transparent;color:var(--fg3);font-size:13px;font-weight:500;transition:background-color var(--fast),color var(--fast)}
+.ac:hover{background:var(--hover);color:var(--fg)}
+.ac.on{color:var(--accent-fg)}
+.ac.icon{width:32px;padding:0;justify-content:center}
+.ac.src{border:1px solid var(--line);height:32px;padding:0 12px;margin-right:6px;color:var(--fg2);background:var(--surface)}
+.ac.src:hover,.ac.src.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-fg)}
+.ac.saved{color:var(--accent-fg);background:var(--accent-soft)}
+.ac.saved span{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cf{display:inline-flex;gap:2px}
+.cf i{width:4px;height:12px;border-radius:1px;background:var(--line2)}
+.cf i.f{background:var(--accent)}
+.acsep{width:1px;height:18px;background:var(--line2);margin:0 4px}
+.fb.on-up{color:var(--ok);background:var(--ok-s)}
+.fb.on-dn{color:var(--bad);background:var(--bad-s)}
+.rd.on{color:var(--accent-fg);background:var(--accent-soft)}
+.eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.eq i{width:3px;border-radius:2px;background:currentColor;animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+
+/* follow-ups */
+.fups{margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+.fups h4{font:600 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--fg3);margin:0}
+.fuh-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.fu{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;font-size:14px;color:var(--fg);transition:color var(--fast)}
+.fu:hover{color:var(--accent-fg)}
+.fu svg{color:var(--fg3);flex:none}
+.fu:hover svg{color:var(--accent-fg)}
+
+/* picker cards */
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
+.pc{text-align:left;border:1px solid var(--line);border-radius:var(--r-lg);padding:0;background:var(--surface);display:flex;flex-direction:column;overflow:hidden;position:relative;transition:border-color var(--fast),box-shadow var(--base)}
+.pc:hover{border-color:var(--accent);box-shadow:var(--e1)}
+.pc-b{display:flex;gap:12px;padding:14px 56px 14px 16px}
+.pc-ic{width:36px;height:36px;border-radius:var(--r-lg);background:var(--accent-soft);color:var(--accent-fg);display:grid;place-items:center;flex:none}
+.pc b{display:block;font:600 14px/1.35 var(--head);margin-bottom:2px;color:var(--fg)}
+.pc-b span{display:block;font-size:13px;color:var(--fg3)}
+.pc-go{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:var(--r-md);border:1px solid var(--line);display:grid;place-items:center;color:var(--fg2);background:var(--surface);transition:background-color var(--fast),color var(--fast),border-color var(--fast)}
+.pc:hover .pc-go{background:var(--accent);border-color:var(--accent);color:#fff}
+.pc-f{display:flex;align-items:center;gap:6px;padding:10px 16px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--accent-fg);background:var(--sunk)}
+.pc-f svg:last-child{margin-left:auto}
+.pc:hover .pc-f{background:var(--accent-soft)}
+
+/* charts */
+figure{margin:16px 0 0}
+figcaption{font:600 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--fg3);margin-bottom:10px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.charts figure{margin:0;border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;background:var(--surface)}
+.pie{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.leg{list-style:none;margin:0;padding:0;font-size:13px;display:grid;gap:5px;color:var(--fg2)}
+.leg li{display:flex;align-items:center;gap:8px}
+.sw{width:10px;height:10px;border-radius:2px;flex:none}
+details{margin-top:10px;font-size:13px}
+summary{cursor:pointer;color:var(--fg2)}
+
+/* voice */
+.voice{max-width:760px;margin:0 auto 10px;border:1px solid var(--accent);border-radius:var(--r-xl);padding:16px;background:var(--surface);box-shadow:0 0 0 3px var(--accent-soft),var(--shadow)}
+.voice textarea{width:100%;margin:6px 0;border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;background:var(--surface);color:var(--fg);resize:vertical}
+.voice textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* buttons (Orchevo §6) */
+.btn{height:36px;padding:0 14px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;transition:background-color var(--fast),border-color var(--fast)}
+.btn:hover{background:var(--hover)}
+.btn.p{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.p:hover{background:var(--accent-h);border-color:var(--accent-h)}
+.btn.d{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn.d:hover{filter:brightness(.95)}
+.btn[disabled]{background:var(--hover);color:var(--fg3);border-color:var(--line);cursor:not-allowed}
+.btn.p[disabled]{background:var(--dis);border-color:var(--dis);color:#fff}
+
+/* right panel */
+.panel{width:380px;flex:none;border-left:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;min-height:0}
+.panel.rise{animation:slide .26s ease-out both}
+@keyframes slide{from{transform:translateX(16px);opacity:0}to{transform:none;opacity:1}}
+.ph{height:64px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 20px;border-bottom:1px solid var(--line)}
+.ph h2{font:600 16px var(--head)}
+.pb{flex:1;overflow-y:auto;padding:16px 20px 28px}
+.pb h3{font:600 11px/1 var(--sans);color:var(--fg3);text-transform:uppercase;letter-spacing:.08em;margin:22px 0 10px}
+.pb h3:first-child{margin-top:0}
+.ev{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:13px;margin:0}
+.ev dt{color:var(--fg3)} .ev dd{margin:0;overflow-wrap:anywhere;font-weight:500}
+.doc-l{display:grid;gap:8px}
+.doc-c{display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);border-radius:var(--r-lg);padding:12px;background:var(--surface);font-size:13px;transition:border-color var(--fast),background-color var(--fast)}
+.doc-c:hover{border-color:var(--accent);background:var(--accent-soft)}
+.doc-c b{display:block;font-weight:600;font-size:14px;color:var(--fg)}
+.doc-c span{color:var(--fg3)}
+.doc-ic{width:32px;height:32px;border-radius:var(--r-md);background:var(--accent-soft);display:grid;place-items:center;color:var(--accent-fg);flex:none}
+.sys{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.sys:first-of-type{border-top:0}
+.sys span.hint{display:block;font-size:12px}
+
+/* watches */
+.pg-h{display:flex;align-items:center;gap:10px;margin:8px 0 4px}
+.pg-h h2{font:600 24px/1.3 var(--head)}
+.wl{list-style:none;padding:0;margin:20px 0 0;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
+.wl li{display:flex;align-items:center;gap:14px;padding:14px 16px;transition:background-color var(--fast)}
+.wl li+li{border-top:1px solid var(--line)}
+.wl li:hover{background:var(--sunk)}
+.wl .wi{flex:1;min-width:0}
+.wl .wi b{display:block;font:600 14px/1.4 var(--head)}
+.wl [data-del]:hover,.wl .ib[aria-label^="Delete"]:hover{color:var(--bad);background:var(--bad-s)}
+.sw-t{width:36px;height:20px;border-radius:999px;border:0;background:var(--line2);position:relative;flex:none;padding:0;transition:background-color var(--fast)}
+.sw-t::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform var(--base)}
+.sw-t[aria-checked="true"]{background:var(--accent)}
+.sw-t[aria-checked="true"]::after{transform:translateX(16px)}
+
+/* notifications */
+.nwrap{position:relative}
+.npop{position:absolute;right:0;top:44px;width:min(410px,calc(100vw - 24px));background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--e3);z-index:30;overflow:hidden;animation:fade var(--base) ease-out both}
+.npop .nh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.npop .nh h2{font:600 15px var(--head)}
+.lnk{border:0;background:none;color:var(--accent-fg);font-size:13px;font-weight:500;padding:0}
+.lnk:hover{text-decoration:underline}
+.nf{display:flex;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.nf button{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:var(--r-md);border:0;background:transparent;font-size:12px;font-weight:500;color:var(--fg2);white-space:nowrap}
+.nf button:hover{background:var(--hover)}
+.nf button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent-fg)}
+.nfc{min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center}
+.nlist{max-height:min(380px,60vh);overflow-y:auto}
+.ni{display:flex;gap:12px;padding:12px 16px;border-top:1px solid var(--line);align-items:flex-start}
+.ni:first-of-type{border-top:0}
+.ni .nti{width:32px;height:32px;border-radius:var(--r-lg);display:grid;place-items:center;flex:none}
+.ni .dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none;background:transparent}
+.ni.unread .dot{background:var(--accent)}
+.ni.unread{background:color-mix(in srgb,var(--accent-soft) 50%,transparent)}
+.ni b{display:block;font-weight:600;font-size:14px}
+.ni p{font-size:12px;color:var(--fg3)}
+.ni .row{margin-top:6px;gap:14px}
+.ntl{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 6px;border-radius:var(--r-sm);margin-bottom:4px}
+.nt-w{color:var(--accent-fg);background:var(--accent-soft)}
+.nt-c{color:var(--ok);background:var(--ok-s)}
+.nt-s{color:var(--warn);background:var(--warn-s)}
+
+/* dialogs (radius xl) */
+dialog{border:1px solid var(--line);border-radius:var(--r-xl);background:var(--surface);color:var(--fg);padding:24px;width:min(460px,calc(100vw - 32px));box-shadow:var(--e3)}
+dialog::backdrop{background:var(--scrim)}
+dialog h2{font:600 17px/1.35 var(--head);margin-bottom:6px}
+dialog input{width:100%;height:40px;border:1px solid var(--line);border-radius:var(--r-md);padding:0 12px;background:var(--surface);color:var(--fg)}
+dialog input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+dialog label{font-size:13px;font-weight:600}
+.dfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.mrow{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.mrow span:first-child{color:var(--fg3)}
+.mrow span:last-child{text-align:right;font-weight:500}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);opacity:0;pointer-events:none;z-index:80;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);padding:10px 12px 10px 16px;border-radius:var(--r-lg);background:#111827;color:#fff;font-size:14px;box-shadow:var(--e3);transition:opacity var(--base),transform var(--base)}
+#toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toast button{border:0;background:transparent;color:#9DB3F9;font-weight:600;padding:2px 4px;flex:none}
+
+/* recents entrance (list only, no icon motion) */
+.recent.anim .sl,.recent.anim .ri{animation:sidein .25s ease-out both;animation-delay:calc(var(--d) * 30ms)}
+@keyframes sidein{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+
+
+/* v2 additions */
+.sdiv{border:0;border-top:1px solid var(--line);margin:4px 6px 8px}
+.nv.new{margin-bottom:4px}
+.pc-b{padding:14px 16px;align-items:center}
+.pc-b .pc-ic{display:grid;place-items:center;width:36px;height:36px}
+.pc-b .pc-ic svg{display:block}
+.doc-c>svg{color:var(--fg3);flex:none;margin-left:auto}
+.doc-c:hover>svg{color:var(--accent-fg)}
+.doc-c .dtx,.evc .dtx{flex:1;min-width:0}
+.doc-c .dtx small,.evc .dtx small{display:block;font-size:12px;color:var(--fg3);overflow-wrap:anywhere}
+.evc{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:var(--r-lg);padding:12px;background:var(--surface);font-size:13px}
+.evc b{display:block;font-weight:600;font-size:14px;color:var(--fg)}
+.pconf{display:flex;align-items:center;gap:8px;font-size:14px}
+.pconf b{font-weight:600}
+.cwhy{margin:8px 0 0;font-size:12.5px;color:var(--fg2);line-height:1.5}
+.cscale{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:3px}
+.cscale li{display:flex;gap:10px;align-items:baseline;font-size:11.5px;color:var(--fg3);padding:4px 8px;border-radius:var(--r-sm)}
+.cscale li b{flex:none;width:62px;font-weight:600;color:var(--fg2)}
+.cscale li.on{background:var(--accent-soft)}
+.cscale li.on b,.cscale li.on span{color:var(--accent-fg)}
+.pb>.hint:first-child{margin-bottom:4px}
+.ac.wbtn.saved{color:var(--accent-fg);background:var(--accent-soft)}
+/* recent searches filter (same as Investigation Intelligence) */
+.rsh{padding-right:6px!important}
+.rsh>span{flex:1}
+.rsfb{position:relative;width:26px;height:26px;border:0;border-radius:var(--r-md);background:transparent;color:var(--fg3);display:grid;place-items:center;cursor:pointer;transition:background-color var(--fast),color var(--fast)}
+.rsfb:hover{background:var(--hover);color:var(--fg)}
+.rsfb.on,.rsfb[aria-expanded="true"]{color:var(--accent-fg);background:var(--accent-soft)}
+.rsfb i{position:absolute;top:-3px;right:-3px;min-width:14px;height:14px;border-radius:7px;background:var(--accent);color:#fff;font:700 9px/14px var(--sans);font-style:normal;text-align:center;padding:0 3px;letter-spacing:0;text-transform:none}
+.rspop{margin:2px 6px 8px;padding:12px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;animation:fade var(--base) ease-out both}
+.rskwbar{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--sunk);color:var(--fg3);transition:border-color var(--fast),background-color var(--fast)}
+.rskwbar:focus-within{border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 3px var(--accent-soft)}
+.rskwbar svg{flex:none;color:var(--fg3)}
+.rskwin{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--fg);font:500 13px/1.2 var(--sans)}
+.rskwin::placeholder{color:var(--fg3)}
+.rskwmore{display:block;margin:7px auto 0;border:0;background:transparent;color:var(--accent-fg);font:600 12px/1 var(--sans);padding:2px 8px;cursor:pointer;text-align:center}
+.rskwmore:hover{text-decoration:underline}
+.rsg p{font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);margin:0 0 7px}
+.rsc{display:flex;flex-wrap:wrap;gap:5px}
+.rschip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 9px;font:500 12px/1.2 var(--sans);color:var(--fg2);cursor:pointer;transition:border-color var(--fast),background-color var(--fast),color var(--fast)}
+.rschip:hover{border-color:var(--accent)}
+.rschip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-fg)}
+.rsfoot{display:flex;justify-content:space-between;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.rsfoot .btn{height:32px;padding:0 12px;font-size:13px}
+.rsfoot .btn.p{flex:1;justify-content:center}
+.rsact{display:flex;flex-wrap:wrap;gap:4px;padding:0 10px 6px}
+.rstag{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:999px;background:var(--accent-soft);color:var(--accent-fg);font:500 11px/1 var(--sans);padding:4px 6px 4px 8px;cursor:pointer}
+.nv.ri .rsage{margin-left:auto;font-size:11px;color:var(--fg3);flex:none;padding-left:6px}
+.rsempty{font-size:12px;color:var(--fg3);padding:4px 10px 8px;margin:0}
+.rsempty button{border:0;background:none;color:var(--accent-fg);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
+/* no icon animation anywhere */
+svg,svg *{animation:none!important}
+.logo-s,.logo-s path{transition:none!important;transform:none!important}
+
+/* responsive */
+@media (max-width:1100px){.panel{position:fixed;top:0;right:0;bottom:0;z-index:50;box-shadow:var(--e3);max-width:100%}}
+@media (max-width:820px){
+  .side{position:fixed;top:0;left:0;bottom:0;z-index:60;transform:translateX(-100%);transition:transform var(--base) ease-out;display:flex!important;box-shadow:var(--e3)}
+  .app.side-open .side{transform:none}
+  .app.side-open .scrim{display:block;position:fixed;inset:0;background:var(--scrim);z-index:55}
+  .top h1 small{display:none}
+}
+@media (max-width:640px){
+  .kv tr{display:block;padding:10px 14px}
+  .kv th,.kv td{display:block;width:auto;padding:0}
+  .kv td{margin-top:2px}
+  .col,.hero{padding-left:16px;padding-right:16px}
+  .panel{width:100%}
+  .sugs{grid-template-columns:1fr}
+  .sug:nth-child(n+5){display:none}
+  .cwrap{padding:0 12px 10px}
+  .ma{gap:10px}
+  .ma>.mark{display:none}
+  .kv th{width:45%}
+  .top{height:56px;padding:0 8px;gap:2px}
+  .top h1{font-size:16px}
+  .ttl>svg{display:none}
+  .lbtn{margin-right:0}
+  .lbtn svg:last-child{display:none}
+}
+@media (hover:none){.ttl svg{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.rswrap{position:relative}
+.rsfb[aria-expanded="true"]::after{display:none}
+.rswrap .rspop{position:absolute;left:6px;right:6px;top:34px;margin:0;z-index:45;box-shadow:var(--e3)}
+
+.ac.src>svg:first-child{color:var(--accent-fg)}
+#inp:focus,#inp:focus-visible{outline:3px solid var(--accent)!important;outline-offset:2px;border-radius:2px}
+.nv.new svg,.nv.new:hover svg,.top [data-new] svg{color:var(--accent-fg)}
+.ac.src>svg:last-child{margin-left:2px;color:var(--fg3)}
+.ac.src:hover>svg:last-child,.ac.src.on>svg:last-child{color:var(--accent-fg)}
+
+/* sources pill like Investigation Intelligence */
+.acts .ac.src{flex:0 1 auto;max-width:100%;min-width:0;gap:8px;height:34px;padding:0 10px;font-size:12px;font-weight:500;color:var(--fg3);border-color:var(--line)}
+.ac.src .stx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac.src .slab2{font-weight:600;color:var(--fg2);flex:none}
+.ac.src>svg,.ac.src .cf{flex:none}
+.ac.src:hover .slab2,.ac.src.on .slab2{color:var(--accent-fg)}
+.acts{flex-wrap:wrap}
+.pc-b .pc-ic{color:var(--accent-fg)!important}
+
+/* language dropdown — replica of Investigation Intelligence */
+.lbtn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--surface);color:var(--fg2);font-size:.8rem;font-weight:500;margin-right:6px;box-shadow:none}
+.lbtn svg{color:currentColor}
+.lbtn:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-fg);box-shadow:none}
+.lbtn[aria-expanded="true"]:not(:hover){border-color:var(--line);background:var(--surface);color:var(--fg2);box-shadow:none}
+.lbtn[aria-expanded="true"] svg:last-child{transform:rotate(180deg)}
+.lmenu{position:absolute;right:0;top:42px;min-width:190px;list-style:none;margin:0;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);z-index:45;animation:rise .15s ease-out both}
+.lmenu button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:var(--r-lg);background:transparent;font-size:.86rem;text-align:left;color:var(--fg)}
+.lmenu button:hover{background:var(--accent-soft)}
+.lmenu button[aria-selected="true"]{font-weight:600;color:var(--fg);background:transparent}
+.lmenu button[aria-selected="true"]:hover{background:var(--accent-soft)}
+.lmenu button svg{margin-left:auto;color:var(--accent-fg)}
+.lcode{width:28px;height:22px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent-fg);display:grid;place-items:center;font:700 .7rem var(--sans);flex:none}
+@media (max-width:640px){.lbtn span{display:none}}
+
+.srow{display:flex;margin:-2px 0 12px;min-width:0}
+.srow .ac.src{margin:0;max-width:100%}
+.acts{margin-top:12px}
+
+.acts{flex-wrap:nowrap;gap:4px}
+.acts .ac.src{flex:0 1 auto;min-width:0;margin-right:8px}
+.acts .ac.wbtn{margin-left:auto}
+.acts .ac.icon{flex:none}
+@media (max-width:640px){.acts{flex-wrap:wrap}.acts .ac.src{flex:1 1 100%;margin-right:0}.acts .ac.wbtn{margin-left:0}}
+
+/* suggestion row above search bar (same as Investigation Intelligence) */
+.srow{max-width:760px;margin:0 auto 8px;display:flex;align-items:center;gap:6px}
+.srow .sugg{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:2px 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}
+.srow .sugg::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-md);padding:5px 12px;font-size:13px;color:var(--fg2);white-space:nowrap;transition:border-color var(--fast),background-color var(--fast),color var(--fast)}
+.chip:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-fg)}
+.chip mark{background:transparent;color:var(--accent-fg);font-weight:600}
+.chip svg{color:var(--fg3)}
+.sarr{width:30px;height:30px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--surface);color:var(--fg2);display:grid;place-items:center;flex:none;transition:background-color var(--fast),color var(--fast)}
+.sarr:hover:not([disabled]){background:var(--accent-soft);color:var(--accent-fg);border-color:var(--accent)}
+.sarr[disabled]{opacity:.35;cursor:default}
+.srow.noov .sarr{display:none}
+.srow.noov .sugg{-webkit-mask-image:none;mask-image:none}
+.composer .sgi{width:36px;height:36px;border-radius:var(--r-md)}
+.composer .sgi.on{color:var(--accent-fg);background:var(--accent-soft)}
+.composer .sgi[data-tip]::after{top:auto;bottom:calc(100% + 8px)}
+.composer .vsep{width:1px;height:22px;background:var(--line);flex:none}
+.composer .vsep+.mic{margin-left:0}
+@media (max-width:640px){.sarr{display:none}}
+
+/* suggestion toggle on the suggestion row (replica of Investigation Intelligence) */
+.srow .sgi{width:34px;height:34px;border-radius:var(--r-md);flex:none;border:0;background:transparent;color:var(--fg2)}
+.srow .sgi:hover{background:var(--hover);color:var(--fg)}
+.srow .sgi.on{color:var(--accent-fg);background:var(--accent-soft)}
+.srow .sgi[data-tip]::after{top:auto;bottom:calc(100% + 8px);left:0;transform:none}
+.srow.off .sgh{font-size:12px;color:var(--fg3)}
+
+.backb{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 6px;margin:0 0 4px -6px;border:0;border-radius:var(--r-md);background:transparent;color:var(--fg2);font:500 13px/1 var(--sans);cursor:pointer;transition:background-color var(--fast),color var(--fast)}
+.backb:hover{background:var(--accent-soft);color:var(--accent-fg)}
+
+/* crime heatmap */
+.heat{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;background:var(--surface)}
+.hmap{border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line)}
+.hmap svg{display:block;width:100%;height:auto}
+.hl-land{fill:#F1F5F9}.hl-park{fill:#DCFCE7}.hl-lab{font:600 10px var(--sans);fill:#15803D}
+.hl-road{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round}.hl-road.big{stroke-width:11}
+.hl-bound{fill:none;stroke:#3B62F0;stroke-width:1.5;stroke-dasharray:6 4;opacity:.7}
+.hl-pin circle{fill:#111827;stroke:#fff;stroke-width:2}.hl-pin text{font:700 10px var(--sans);fill:#fff}
+.hl-pin .hl-n{font:600 11px var(--sans);fill:#111827;paint-order:stroke;stroke:#fff;stroke-width:3px;text-anchor:start}
+.hleg{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:12px;color:var(--fg3)}
+.hleg i{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,#FDE68A,#FBBF24,#F59E0B,#EF4444,#B91C1C)}
+.hleg .hb{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:var(--accent-fg)}
+:root[data-theme="dark"] .hl-land{fill:#1A2333}:root[data-theme="dark"] .hl-road{stroke:#2A3446}:root[data-theme="dark"] .hl-park{fill:#14352A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl-land{fill:#1A2333}:root:not([data-theme="light"]) .hl-road{stroke:#2A3446}:root:not([data-theme="light"]) .hl-park{fill:#14352A}}
+
+.hhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.hhead figcaption{margin:0}
+.hseg{display:inline-flex;background:var(--sunk);border:1px solid var(--line);border-radius:var(--r-md);padding:2px;gap:2px}
+.hseg button{border:0;background:transparent;border-radius:4px;padding:5px 10px;font:500 12px var(--sans);color:var(--fg2);cursor:pointer}
+.hseg button:hover{color:var(--fg)}
+.hseg button[aria-checked="true"]{background:var(--surface);color:var(--accent-fg);box-shadow:var(--e1)}
+.hsum{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 10px;font-size:12.5px;color:var(--fg3)}
+.hsum b{color:var(--fg);font-weight:600}
+/* required styles */
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+/* Prevents IE11 from highlighting tiles in blue */
+.leaflet-tile::selection {
+	background: transparent;
+}
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+/* hack that prevents hw layers "stretching" when loading new tiles */
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	/* Fallback for FF which doesn't support pinch-zoom */
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	behavior: none;
+	display: inline-block;
+	position: absolute;
+	}
+
+
+/* control positioning */
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+/* zoom and fade animations */
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+/* cursors */
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+/* marker & overlays interactivity */
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+
+/* visual tweaks */
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+
+
+/* general typography */
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+/* general toolbar styles */
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+/* zoom control */
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+/* layers control */
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image: none;
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image: none;
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+/* Default icon URLs */
+.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+	background-image: none;
+	}
+
+
+/* attribution and scale controls */
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+/* popup */
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+/* div icon */
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+
+/* Directions */
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+/* Printing */
+
+@media print {
+	/* Prevent printers from removing background-images of controls. */
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+
+.hmapwrap{position:relative;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);width:100%;max-width:100%}
+.hmapwrap .hratio{display:block;width:100%;height:0;padding-top:64%}
+.hmapwrap .hfb{position:absolute;inset:0;display:flex;flex-direction:column}
+.hmapwrap .hfb svg{flex:1;min-height:0;width:100%;height:100%}
+.hmapwrap .lmap{position:absolute;inset:0;opacity:0;pointer-events:none;z-index:1;background:#E5E7EB}
+.hmapwrap.mlive .lmap{opacity:1;pointer-events:auto}
+.hmapwrap.mlive .hfb{visibility:hidden}
+.hmapwrap .hmap{border:0;border-radius:0}
+.hfbn{flex:none;margin:0;padding:6px 10px;font-size:11px;color:var(--fg3);background:var(--sunk);border-top:1px solid var(--line)}
+.hpin{background:none;border:0}
+.hpin span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#111827;color:#fff;font:700 10px var(--sans);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.hpin b{position:absolute;left:26px;top:2px;white-space:nowrap;font:600 11px var(--sans);color:#111827;background:rgba(255,255,255,.9);padding:1px 5px;border-radius:4px}
+.leaflet-container{font-family:var(--sans)}
+
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+.app,.main{overflow:hidden}
+.scroll,#scroll,#main{overscroll-behavior:contain}
+
+/* heatmap v2: smooth heat, cluster map, full view */
+.hctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hfbtn{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);border-radius:var(--r-md,6px);background:var(--surface);color:var(--fg2);cursor:pointer}
+.hfbtn:hover{color:var(--accent-fg);background:var(--accent-soft)}
+.hfbtn:focus-visible,.hseg button:focus-visible{outline:2px solid var(--primary,#3B62F0);outline-offset:2px}
+.hleg i{background:linear-gradient(90deg,rgba(34,197,94,.55),#EAB308,#F97316,#EF4444,#B91C1C)}
+.cl circle{stroke:rgba(255,255,255,.85);stroke-width:1.5}
+.cl text{font:600 11.5px var(--sans);fill:#111827}
+.cl.cl-g circle{fill:#22C55E}.cl.cl-y circle{fill:#EAB308}.cl.cl-r circle{fill:#EF4444}
+.cl-pin path{fill:var(--primary,#3B62F0);stroke:#fff;stroke-width:1.2}.cl-pin circle{fill:#fff}
+.clk{display:inline-flex;align-items:center;gap:6px}.clk b{width:12px;height:12px;border-radius:50%;display:inline-block}
+.clk b.cl-g{background:#22C55E}.clk b.cl-y{background:#EAB308}.clk b.cl-r{background:#EF4444}
+.clm{background:none;border:0}.clm span{display:grid;place-items:center;border-radius:50%;font:600 12px var(--sans);color:#111827;border:1.5px solid rgba(255,255,255,.85);box-shadow:0 1px 3px rgba(0,0,0,.25);cursor:pointer}
+.clm.cl-g span{background:#22C55E}.clm.cl-y span{background:#EAB308}.clm.cl-r span{background:#EF4444}
+.clpin{background:none;border:0}.clpin path{fill:#3B62F0;stroke:#fff;stroke-width:1.2}.clpin circle{fill:#fff}
+.hbackdrop{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:89}
+.heat.hfull{position:fixed;inset:16px;z-index:90;margin:0;display:flex;flex-direction:column;overflow:auto;box-shadow:var(--e3,0 12px 32px rgba(0,0,0,.2))}
+.heat.hfull .hmapwrap{flex:none;height:max(320px,calc(100vh - 210px))}
+.heat.hfull .hratio{display:none}
+.heat.hfull .hfb svg{background:#F1F5F9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .heat.hfull .hfb svg{background:#1A2333}}
+:root[data-theme="dark"] .heat.hfull .hfb svg,[data-theme="dark"] .heat.hfull .hfb svg{background:#1A2333}
+@media (prefers-reduced-motion:no-preference){.heat.hfull{animation:hzoom .2s ease-out}@keyframes hzoom{from{opacity:.6;transform:scale(.98)}to{opacity:1;transform:none}}}
+
+/* cluster zoom + hover details */
+.hzc{position:absolute;top:10px;left:10px;z-index:2;display:flex;flex-direction:column;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md,6px);overflow:hidden;box-shadow:var(--e1)}
+.hzc button{width:30px;height:28px;border:0;background:transparent;font:600 16px/1 var(--sans);color:var(--fg2);cursor:pointer}
+.hzc button+button{border-top:1px solid var(--line)}
+.hzc button:hover:not(:disabled){background:var(--accent-soft);color:var(--accent-fg)}
+.hzc button:disabled{opacity:.4;cursor:default}
+.hzc .hzr{width:auto;height:24px;font:500 11px var(--sans);padding:0 6px}
+.hmapwrap.mlive .hzc{display:none}
+.cl{cursor:pointer}.cl:focus{outline:none}.cl:focus-visible circle,.cl:hover circle{stroke:#111827;stroke-width:2}
+.cl-pin{cursor:default}.cl-pin:focus{outline:none}
+.hmapwrap .hfb svg g{transition:none}
+.hctip{position:absolute;z-index:3;min-width:180px;max-width:240px;padding:9px 11px;border-radius:var(--r-md,6px);background:#111827;color:#fff;font:400 12px/1.45 var(--sans);box-shadow:0 6px 16px rgba(0,0,0,.25);pointer-events:none;display:grid;gap:3px}
+.hctip[hidden]{display:none}
+.hctip .ctn,.hctipin .ctn{font-weight:600;font-size:12.5px;margin-bottom:2px}
+.hctip .ctr,.hctipin .ctr{display:flex;justify-content:space-between;gap:12px;color:#D1D5DB}
+.hctip .ctm,.hctipin .ctm{color:#D1D5DB}.hctip .ctm b,.hctipin .ctm b{color:#fff;font-weight:600}
+.hctip .cth,.hctipin .cth{margin-top:3px;color:#93A8FF;font-size:11.5px}
+.hctipin{display:grid;gap:3px;min-width:170px;font:400 12px/1.45 var(--sans)}
+.leaflet-tooltip.hctl-tt{background:#111827;color:#fff;border:0;border-radius:6px;padding:9px 11px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.leaflet-tooltip.hctl-tt::before{border-top-color:#111827}
+
+/* crime type layer */
+.hct{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
+.hctl2{font:600 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);margin-right:4px}
+.hct button{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:var(--r-md,6px);background:var(--surface);font:500 12px var(--sans);color:var(--fg2);cursor:pointer}
+.hct button i{width:8px;height:8px;border-radius:50%;background:var(--cc)}
+.hct button span{font:600 11px var(--mono,ui-monospace);color:var(--fg3)}
+.hct button:hover{border-color:var(--primary,#3B62F0);color:var(--fg)}
+.hct button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-fg)}
+.hct button[aria-pressed="true"] span{color:var(--accent-fg)}
+.hct button:focus-visible{outline:2px solid var(--primary,#3B62F0);outline-offset:2px}
+.ctg{margin-top:4px;font:600 10px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#9CA3AF}
+.ctd{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.cl-pin path{stroke:#fff;stroke-width:1.2}
+</style>
+
+<a class="skip" href="#main">Skip to conversation</a>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+<div id="dlg"></div>
+<input type="file" id="photoIn" accept="image/*" hidden>
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+const E = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = s => document.querySelector(s);
+const say = t => { $("#live").textContent = t; };
+
+/* ── ICONS ── */
+const P = {
+  chevl:'<path d="M15 6l-6 6 6 6"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  chevr:'<path d="M9 6l6 6-6 6"/>',
+  filter:'<path d="M4 5h16l-6.2 7.4V18l-3.6 2v-7.6z"/>',
+  eyeplus:'<path d="M2 12s3.5-7 10-7c2.7 0 4.9 1.2 6.5 2.6"/><path d="M22 12s-3.5 7-10 7S2 12 2 12"/><circle cx="12" cy="12" r="3"/><path d="M19 2v5M16.5 4.5h5"/>',
+  eyeok:'<path d="M2 12s3.5-7 10-7c2.7 0 4.9 1.2 6.5 2.6"/><path d="M22 12s-3.5 7-10 7S2 12 2 12"/><circle cx="12" cy="12" r="3"/><path d="m16 4.5 2 2 3.5-3.5"/>',
+  shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/>',
+  side:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>',
+  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/>',
+  up:'<path d="M12 19V5M5 12l7-7 7 7"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  file:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>',
+  doc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+  check:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  car:'<path d="M5 17h14M6 17v2M18 17v2M4 13l2-6h12l2 6v4H4z"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  expand:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+  shrink:'<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
+  tick:'<path d="M5 12l5 5L20 7"/>',
+  thumbup:'<path d="M7 10v11H4V10zM7 10l4-7a2.5 2.5 0 0 1 2.5 2.5V9h5.2a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 17.3 21H7"/>',
+  thumbdn:'<path d="M17 14V3h3v11zM17 14l-4 7a2.5 2.5 0 0 1-2.5-2.5V15H5.3a2 2 0 0 1-2-2.3l1.4-8A2 2 0 0 1 6.7 3H17"/>',
+  speak:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+  stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  openup:'<path d="M7 17 17 7M8 7h9v9"/>',
+  camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  chev:'<path d="M6 9l6 6 6-6"/>',
+  bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+  eyeoff:'<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.9M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  archive:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/>',
+  copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+  bookmark:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+  bookmarkf:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="m9 10 2 2 4-4"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
+  alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+  trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'
+};
+const icSz = s => s<=12?s:s<=17?16:s<=21?20:24;
+const ic = (n,s=18) => (s=icSz(s),`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`);
+
+/* ── DATA ── */
+const LANGS = [["en","English","EN"],["te","తెలుగు","తె"],["hi","हिन्दी","हि"]];
+const T = {
+  en:{gm:"Good morning",ga:"Good afternoon",ge:"Good evening",sub:"What would you like to look up today?",ph:"Ask about an FIR, vehicle, IMEI or your cases…",phf:"Ask a follow-up…",dis:"<strong>Disclaimer:</strong> AI can make errors; verify responses via cited links or official sources before use.",nw:"New search",wa:"Watches",rec:"Recents",ss:"Show suggestions",hs:"Hide suggestions",title:"AI Search Assistant",rel:"Related",lang:"Language"},
+  hi:{gm:"सुप्रभात",ga:"नमस्कार",ge:"शुभ संध्या",sub:"आज आप क्या खोजना चाहेंगे?",ph:"FIR, वाहन, IMEI या अपने मामलों के बारे में पूछें…",phf:"आगे का प्रश्न पूछें…",dis:"<strong>अस्वीकरण:</strong> AI से गलतियाँ हो सकती हैं; उपयोग से पहले उद्धृत लिंक या आधिकारिक स्रोतों से उत्तरों की पुष्टि करें।",nw:"नई खोज",wa:"वॉच सूची",rec:"हाल की खोजें",ss:"सुझाव दिखाएँ",hs:"सुझाव छिपाएँ",title:"AI खोज सहायक",rel:"संबंधित",lang:"भाषा"},
+  te:{gm:"శుభోదయం",ga:"నమస్కారం",ge:"శుభ సాయంత్రం",sub:"ఈరోజు మీరు ఏమి వెతకాలనుకుంటున్నారు?",ph:"FIR, వాహనం, IMEI లేదా మీ కేసుల గురించి అడగండి…",phf:"తదుపరి ప్రశ్న అడగండి…",dis:"<strong>నిరాకరణ:</strong> AI పొరపాట్లు చేయవచ్చు; ఉపయోగించే ముందు ఉదహరించిన లింక్‌లు లేదా అధికారిక మూలాల ద్వారా సమాధానాలను ధృవీకరించండి.",nw:"కొత్త శోధన",wa:"వాచ్‌లు",rec:"ఇటీవలి శోధనలు",ss:"సూచనలు చూపించు",hs:"సూచనలు దాచు",title:"AI శోధన సహాయకుడు",rel:"సంబంధిత",lang:"భాష"}
+};
+const t_ = k => (T[S.lang]||T.en)[k];
+const ROLE = {name:"SI Raghava Rao", rank:"Sub-Inspector · Investigating Officer", ps:"Chikkadpally PS", lab:"Investigating Officer"};
+
+const SUG = [
+  {i:"file",  h:"Find FIR 245/2026",             s:"and show its current status",          q:"Find FIR 245/2026 and show its current status"},
+  {i:"check", h:"Charge sheet readiness",        s:"pending documents for FIR 245/2026",   q:"Show charge sheet readiness and pending documents for FIR 245/2026"},
+  {i:"clock", h:"Stale investigations",          s:"cases with no update in 30 days",      q:"Which cases have not received investigation updates in 30 days?"},
+  {i:"car",   h:"Check a vehicle",               s:"TS09AB1234 against registers",         q:"Check vehicle TS09AB1234"},
+  {i:"chart", h:"Station trends",                s:"past cases at Chikkadpally PS",        q:"Show past cases at this police station (chart)"},
+  {i:"folder",h:"My cases by outcome",           s:"charge sheeted, pending, closed",      q:"Show my past cases by outcome (chart)"}
+];
+const FUP = [
+  "Show crime heatmap for Chikkadpally PS area",
+  "Show charge sheet readiness and pending documents for this FIR",
+  "Which cases have not received investigation updates in 30 days?",
+  "Show my past cases by outcome (chart)"
+];
+const RMETA = {"Cases with no update in 30 days":["Pending","Reports"],"Vehicle TS09AB1234 check":["Open","Vehicle"],"Past cases at Chikkadpally PS":["Closed","Reports"],"Missing mobile IMEI lookup":["Open","Mobile"],"Charge sheet readiness · FIR 245":["Pending","FIR"],"FIR 999/2026 lookup":["Closed","FIR"],"My pending cases":["Pending","Reports"],"My cases by outcome":["Closed","Reports"]};
+const RSF = {d:[["any","Any time"],["today","Today"],["week","This week"],["month","Last month"]],st:[["any","Any status"],["Open","Open"],["Pending","Pending"],["Closed","Closed"]],ty:[["any","Any type"],["FIR","FIR"],["Vehicle","Vehicle"],["Mobile","Mobile"],["Reports","Reports"]]};
+const RAGE = {"Today":"Today","This week":"3d","Last month":"2w"};
+const RKW = ["FIR","Vehicle","IMEI","Mobile","Charge sheet","Pending","Chikkadpally","30 days","Outcome","Heatmap","Stolen","Readiness","Witness","FSL","Diary","Hotspot"];
+const RKW_MIN = 6;
+function rsPass(g,r){const F=S.rsf,m=RMETA[r.t]||["Open","FIR"];if(F.d==="today"&&g!=="Today")return false;if(F.d==="week"&&g==="Last month")return false;if(F.d==="month"&&g!=="Last month")return false;if(F.st!=="any"&&m[0]!==F.st)return false;if(F.ty!=="any"&&m[1]!==F.ty)return false;if(F.kw){const hay=((r.t||"")+" "+(r.q||"")).toLowerCase();if(!hay.includes(F.kw.toLowerCase()))return false}return true}
+function rsfN(){return ["d","st","ty"].filter(k=>S.rsf[k]!=="any").length+(S.rsf.kw?1:0)}
+const RHIST={
+ "Cases with no update in 30 days":["Which cases have not received investigation updates in 30 days?","Show my pending cases"],
+ "Vehicle TS09AB1234 check":["Check vehicle TS09AB1234"],
+ "Past cases at Chikkadpally PS":["Show past cases at this police station (chart)","Show my past cases by outcome (chart)"],
+ "Missing mobile IMEI lookup":["Find missing mobile IMEI record"],
+ "Charge sheet readiness · FIR 245":["Find FIR 245/2026 at Chikkadpally PS","Show charge sheet readiness and pending documents for FIR 245/2026"],
+ "FIR 999/2026 lookup":["Find FIR 999/2026","Find FIR 245/2026 at Chikkadpally PS"],
+ "My pending cases":["Show my pending cases","Which cases have not received investigation updates in 30 days?"],
+ "My cases by outcome":["Show my past cases by outcome (chart)"]};
+function buildHist(id){const qs=RHIST[id]||[(RECENT.flatMap(g=>g.items).find(r=>r.t===id)||{}).q].filter(Boolean);const saved=S.ctx;const out=[];qs.forEach(q=>{out.push({k:"u",t:q,_s:1});route(q).forEach(m=>{m._s=1;out.push(m)})});S.ctx=saved;return out}
+function openChat(id){if(S.reading!=null){try{speechSynthesis.cancel()}catch(_){}S.reading=null}
+ S.hist[S.chatId]=S.msgs;S.chatId=id;S.msgs=S.hist[id]||(id==="__new"?[]:buildHist(id));S.hist[id]=S.msgs;S.ev=-1;S.panel=S.panel==="src"?null:S.panel;S.tab="a";S.err="";S.draft="";S.voice=null;S.notifOpen=false;S.pageName=id==="__new"?null:id;if(innerWidth<=820)S.side=false;draw();const m=$("#main");if(m){m.scrollTop=0;m.focus()}say("Opened "+(id==="__new"?"current search":id)+" with "+S.msgs.filter(x=>x.k==="u").length+" past queries.")}
+const L10N={"Skip to conversation": ["సంభాషణకు వెళ్లండి", "बातचीत पर जाएँ"], "Cases with no update in 30 days": ["30 రోజుల్లో అప్‌డేట్ లేని కేసులు", "30 दिनों में बिना अपडेट वाले केस"], "Today": ["ఈరోజు", "आज"], "Vehicle TS09AB1234 check": ["వాహనం TS09AB1234 తనిఖీ", "वाहन TS09AB1234 जाँच"], "Past cases at Chikkadpally PS": ["చిక్కడపల్లి PS గత కేసులు", "चिक्कडपल्ली PS के पिछले केस"], "Missing mobile IMEI lookup": ["తప్పిపోయిన మొబైల్ IMEI శోధన", "गुम मोबाइल IMEI खोज"], "Charge sheet readiness · FIR 245": ["ఛార్జిషీట్ సన్నద్ధత · FIR 245", "आरोप पत्र तैयारी · FIR 245"], "FIR 999/2026 lookup": ["FIR 999/2026 శోధన", "FIR 999/2026 खोज"], "My pending cases": ["నా పెండింగ్ కేసులు", "मेरे लंबित केस"], "My cases by outcome": ["ఫలితం ప్రకారం నా కేసులు", "परिणाम के अनुसार मेरे केस"], "SI Raghava Rao": ["SI రాఘవ రావు", "SI राघव राव"], "Sub-Inspector · Investigating Officer": ["సబ్-ఇన్‌స్పెక్టర్ · దర్యాప్తు అధికారి", "सब-इंस्पेक्टर · जाँच अधिकारी"], "Chikkadpally PS": ["చిక్కడపల్లి PS", "चिक्कडपल्ली PS"], "Find FIR 245/2026": ["FIR 245/2026 కనుగొనండి", "FIR 245/2026 खोजें"], "and show its current status": ["మరియు దాని ప్రస్తుత స్థితి చూపించండి", "और उसकी वर्तमान स्थिति दिखाएँ"], "Charge sheet readiness": ["ఛార్జిషీట్ సన్నద్ధత", "आरोप पत्र तैयारी"], "pending documents for FIR 245/2026": ["FIR 245/2026 కోసం పెండింగ్ పత్రాలు", "FIR 245/2026 के लंबित दस्तावेज़"], "Stale investigations": ["ఆగిపోయిన దర్యాప్తులు", "रुकी हुई जाँचें"], "cases with no update in 30 days": ["30 రోజుల్లో అప్‌డేట్ లేని కేసులు", "30 दिनों में बिना अपडेट वाले केस"], "Check a vehicle": ["వాహనాన్ని తనిఖీ చేయండి", "वाहन जाँचें"], "TS09AB1234 against registers": ["రిజిస్టర్లతో TS09AB1234", "रजिस्टरों से TS09AB1234"], "Station trends": ["స్టేషన్ ధోరణులు", "थाना रुझान"], "past cases at Chikkadpally PS": ["చిక్కడపల్లి PS గత కేసులు", "चिक्कडपल्ली PS के पिछले केस"], "charge sheeted, pending, closed": ["ఛార్జిషీట్ వేసినవి, పెండింగ్, ముగిసినవి", "आरोप पत्र दाखिल, लंबित, बंद"], "pending cases": ["పెండింగ్ కేసులు", "लंबित केस"], "with no update in 30 days": ["30 రోజుల్లో అప్‌డేట్ లేనివి", "30 दिनों में बिना अपडेट"], "Date": ["తేదీ", "तारीख"], "Any time": ["ఎప్పుడైనా", "कभी भी"], "This week": ["ఈ వారం", "इस सप्ताह"], "Last month": ["గత నెల", "पिछला महीना"], "Status": ["స్థితి", "स्थिति"], "Any status": ["ఏ స్థితి అయినా", "कोई भी स्थिति"], "Open": ["తెరిచి ఉంది", "खुला"], "Pending": ["పెండింగ్", "लंबित"], "Closed": ["ముగిసింది", "बंद"], "Case type": ["కేసు రకం", "केस प्रकार"], "Any type": ["ఏ రకమైనా", "कोई भी प्रकार"], "Vehicle": ["వాహనం", "वाहन"], "Mobile": ["మొబైల్", "मोबाइल"], "Reports": ["నివేదికలు", "रिपोर्ट"], "Clear": ["క్లియర్", "साफ़ करें"], "Notifications": ["నోటిఫికేషన్లు", "सूचनाएँ"], "Mark all read": ["అన్నీ చదివినట్లు గుర్తించు", "सभी पढ़े हुए चिह्नित करें"], "All": ["అన్నీ", "सभी"], "Cases": ["కేసులు", "केस"], "System": ["సిస్టమ్", "सिस्टम"], "Watch": ["వాచ్", "वॉच"], "Case": ["కేసు", "केस"], "FIR 245/2026 status update": ["FIR 245/2026 స్థితి అప్‌డేట్", "FIR 245/2026 स्थिति अपडेट"], "New case assigned: FIR 290/2026": ["కొత్త కేసు కేటాయించబడింది: FIR 290/2026", "नया केस सौंपा गया: FIR 290/2026"], "Watch matched: Vehicle TS09AB1234": ["వాచ్ సరిపోలింది: వాహనం TS09AB1234", "वॉच मिला: वाहन TS09AB1234"], "Scheduled maintenance tonight": ["ఈ రాత్రి షెడ్యూల్డ్ నిర్వహణ", "आज रात निर्धारित रखरखाव"], "Passport / FRRO connected (read-only)": ["పాస్‌పోర్ట్ / FRRO కనెక్ట్ అయింది (చదవడానికి మాత్రమే)", "पासपोर्ट / FRRO जुड़ा (केवल पढ़ने हेतु)"], "View": ["చూడండి", "देखें"], "Mark read": ["చదివినట్లు గుర్తించు", "पढ़ा हुआ चिह्नित करें"], "Back": ["వెనుకకు", "वापस"], "Standing searches. You're notified when new records match.": ["స్థిర శోధనలు. కొత్త రికార్డులు సరిపోలినప్పుడు మీకు తెలియజేస్తాము.", "स्थायी खोजें। नए रिकॉर्ड मिलने पर आपको सूचित किया जाएगा।"], "Vehicle TS09AB1234 register match": ["వాహనం TS09AB1234 రిజిస్టర్ సరిపోలిక", "वाहन TS09AB1234 रजिस्टर मिलान"], "Two FIRs match": ["రెండు FIRలు సరిపోలాయి", "दो FIR मिलीं"], "in records you can view. Which police station?": ["మీరు చూడగలిగే రికార్డుల్లో. ఏ పోలీస్ స్టేషన్?", "आपके देखने योग्य रिकॉर्ड में। कौन सा थाना?"], "Under investigation": ["దర్యాప్తులో ఉంది", "जाँच जारी"], "Charge sheet being prepared": ["ఛార్జిషీట్ సిద్ధమవుతోంది", "आरोप पत्र तैयार हो रहा है"], "Very high": ["చాలా ఎక్కువ", "बहुत उच्च"], "High": ["ఎక్కువ", "उच्च"], "Medium": ["మధ్యస్థం", "मध्यम"], "Low": ["తక్కువ", "कम"], "Show charge sheet readiness and pending documents for this FIR": ["ఈ FIR కోసం ఛార్జిషీట్ సన్నద్ధత మరియు పెండింగ్ పత్రాలు చూపించండి", "इस FIR की आरोप पत्र तैयारी और लंबित दस्तावेज़ दिखाएँ"], "Which cases have not received investigation updates in 30 days?": ["30 రోజుల్లో ఏ కేసులకు దర్యాప్తు అప్‌డేట్ రాలేదు?", "किन केसों में 30 दिनों से जाँच अपडेट नहीं हुआ?"], "Show my past cases by outcome (chart)": ["ఫలితం ప్రకారం నా గత కేసులు చూపించండి (చార్ట్)", "परिणाम के अनुसार मेरे पिछले केस दिखाएँ (चार्ट)"], "Find FIR 245/2026 and show its current status": ["FIR 245/2026 కనుగొని దాని ప్రస్తుత స్థితి చూపించండి", "FIR 245/2026 खोजें और उसकी वर्तमान स्थिति दिखाएँ"], "Show charge sheet readiness and pending documents for FIR 245/2026": ["FIR 245/2026 కోసం ఛార్జిషీట్ సన్నద్ధత మరియు పెండింగ్ పత్రాలు చూపించండి", "FIR 245/2026 की आरोप पत्र तैयारी और लंबित दस्तावेज़ दिखाएँ"], "Check vehicle TS09AB1234": ["వాహనం TS09AB1234 తనిఖీ చేయండి", "वाहन TS09AB1234 जाँचें"], "Show past cases at this police station (chart)": ["ఈ పోలీస్ స్టేషన్ గత కేసులు చూపించండి (చార్ట్)", "इस थाने के पिछले केस दिखाएँ (चार्ट)"], "Found": ["కనుగొనబడింది", "मिला"], "Partial": ["పాక్షికం", "आंशिक"], "No match": ["సరిపోలిక లేదు", "कोई मिलान नहीं"], "under investigation": ["దర్యాప్తులో ఉంది", "जाँच जारी"], ". Here are the details from CCTNS.": [". CCTNS నుండి వివరాలు ఇవి.", "। CCTNS से विवरण ये हैं।"], "FIR number": ["FIR సంఖ్య", "FIR संख्या"], "Police Station": ["పోలీస్ స్టేషన్", "थाना"], "Chikkadpally": ["చిక్కడపల్లి", "चिक्कडपल्ली"], "Registered": ["నమోదు", "पंजीकृत"], "Crime sections": ["నేర సెక్షన్లు", "अपराध धाराएँ"], "Current status": ["ప్రస్తుత స్థితి", "वर्तमान स्थिति"], "Investigating Officer": ["దర్యాప్తు అధికారి", "जाँच अधिकारी"], "Last update": ["చివరి అప్‌డేట్", "अंतिम अपडेट"], "Pending documents": ["పెండింగ్ పత్రాలు", "लंबित दस्तावेज़"], "Case diary entry on 02 Nov 2026": ["02 నవంబర్ 2026 కేస్ డైరీ నమోదు", "02 नवंबर 2026 को केस डायरी प्रविष्टि"], "Statement of additional witnesses · Forensic report": ["అదనపు సాక్షుల వాంగ్మూలం · ఫోరెన్సిక్ నివేదిక", "अतिरिक्त गवाहों का बयान · फोरेंसिक रिपोर्ट"], "TS09AB1234 · Vehicle check": ["TS09AB1234 · వాహన తనిఖీ", "TS09AB1234 · वाहन जाँच"], "Match found": ["సరిపోలిక దొరికింది", "मिलान मिला"], "in the stolen-vehicle register. Owner details aren't available.": ["దొంగిలించిన వాహనాల రిజిస్టర్‌లో. యజమాని వివరాలు అందుబాటులో లేవు.", "चोरी वाहन रजिस्टर में। मालिक का विवरण उपलब्ध नहीं है।"], "Register": ["రిజిస్టర్", "रजिस्टर"], "Stolen vehicles (3,957 records)": ["దొంగిలించిన వాహనాలు (3,957 రికార్డులు)", "चोरी वाहन (3,957 रिकॉर्ड)"], "Stolen": ["దొంగిలించబడింది", "चोरी"], "Reference": ["సూచన", "संदर्भ"], "Reported": ["నివేదించబడింది", "सूचित"], "Data gap.": ["డేటా లోపం.", "डेटा अंतर।"], "Owner details are not available because VAHAN data is not connected. This does not mean no owner record exists.": ["VAHAN డేటా కనెక్ట్ కాలేదు కాబట్టి యజమాని వివరాలు అందుబాటులో లేవు. యజమాని రికార్డు లేదని దీని అర్థం కాదు.", "VAHAN डेटा जुड़ा नहीं है, इसलिए मालिक का विवरण उपलब्ध नहीं है। इसका अर्थ यह नहीं कि मालिक का रिकॉर्ड नहीं है।"], "Missing mobile · IMEI 35••••••": ["తప్పిపోయిన మొబైల్ · IMEI 35••••••", "गुम मोबाइल · IMEI 35••••••"], "A CCTNS record shows this handset was": ["CCTNS రికార్డు ప్రకారం ఈ హ్యాండ్‌సెట్", "CCTNS रिकॉर्ड के अनुसार यह हैंडसेट"], "reported missing": ["తప్పిపోయినట్లు నివేదించబడింది", "गुम होने की सूचना दी गई"], "on 25 Oct 2026.": ["25 అక్టోబర్ 2026న.", "25 अक्टूबर 2026 को।"], "Station": ["స్టేషన్", "थाना"], "Live last-known location is not available because CEIR and operator IPDR are not connected.": ["CEIR మరియు ఆపరేటర్ IPDR కనెక్ట్ కాలేదు కాబట్టి ప్రత్యక్ష చివరి స్థానం అందుబాటులో లేదు.", "CEIR और ऑपरेटर IPDR जुड़े नहीं हैं, इसलिए अंतिम ज्ञात स्थान उपलब्ध नहीं है।"], "SI Raghava Rao · your caseload": ["SI రాఘవ రావు · మీ కేసుల భారం", "SI राघव राव · आपका केस भार"], "You have": ["మీకు", "आपके पास"], "out of 41 assigned cases.": ["41 కేటాయించిన కేసుల్లో.", "41 सौंपे गए केसों में से।"], "Total cases": ["మొత్తం కేసులు", "कुल केस"], "Pending cases": ["పెండింగ్ కేసులు", "लंबित केस"], "Cases with no investigation update": ["దర్యాప్తు అప్‌డేట్ లేని కేసులు", "बिना जाँच अपडेट वाले केस"], "haven't had a case diary update in the last 30 days.": ["గత 30 రోజుల్లో కేస్ డైరీ అప్‌డేట్ లేదు.", "में पिछले 30 दिनों में केस डायरी अपडेट नहीं हुआ।"], "Period": ["కాలం", "अवधि"], "Last 30 days": ["గత 30 రోజులు", "पिछले 30 दिन"], "Filter": ["ఫిల్టర్", "फ़िल्टर"], "Cases assigned to you": ["మీకు కేటాయించిన కేసులు", "आपको सौंपे गए केस"], "Cases without an update": ["అప్‌డేట్ లేని కేసులు", "बिना अपडेट वाले केस"], "Days": ["రోజులు", "दिन"], "FIR 245/2026 · Charge sheet readiness": ["FIR 245/2026 · ఛార్జిషీట్ సన్నద్ధత", "FIR 245/2026 · आरोप पत्र तैयारी"], "The charge sheet is": ["ఛార్జిషీట్", "आरोप पत्र"], ". Two items are still pending.": [". ఇంకా రెండు అంశాలు పెండింగ్‌లో ఉన్నాయి.", "। दो मद अभी लंबित हैं।"], "Readiness": ["సన్నద్ధత", "तैयारी"], "Pending items": ["పెండింగ్ అంశాలు", "लंबित मद"], "What's still pending": ["ఇంకా పెండింగ్‌లో ఉన్నవి", "अभी क्या लंबित है"], "Item": ["అంశం", "मद"], "Statement of additional witnesses": ["అదనపు సాక్షుల వాంగ్మూలం", "अतिरिक्त गवाहों का बयान"], "Forensic report": ["ఫోరెన్సిక్ నివేదిక", "फोरेंसिक रिपोर्ट"], "Past cases · Chikkadpally PS": ["గత కేసులు · చిక్కడపల్లి PS", "पिछले केस · चिक्कडपल्ली PS"], "Chikkadpally PS has registered": ["చిక్కడపల్లి PS నమోదు చేసింది", "चिक्कडपल्ली PS ने दर्ज किए"], "in 2026 so far. Theft is the largest category.": ["2026లో ఇప్పటివరకు. దొంగతనం అతిపెద్ద వర్గం.", "2026 में अब तक। चोरी सबसे बड़ी श्रेणी है।"], "Scope": ["పరిధి", "दायरा"], "Cases in 2026 to date": ["2026లో ఇప్పటివరకు కేసులు", "2026 में अब तक केस"], "Cases registered per year": ["సంవత్సరానికి నమోదైన కేసులు", "प्रति वर्ष दर्ज केस"], "2026 is year to date": ["2026 ఇప్పటివరకు", "2026 अब तक का है"], "2026 cases by category": ["వర్గం ప్రకారం 2026 కేసులు", "श्रेणी अनुसार 2026 के केस"], "Theft": ["దొంగతనం", "चोरी"], "Chain snatching": ["చైన్ స్నాచింగ్", "चेन स्नैचिंग"], "Other": ["ఇతర", "अन्य"], "View chart data as table": ["చార్ట్ డేటాను పట్టికగా చూడండి", "चार्ट डेटा तालिका में देखें"], "Year": ["సంవత్సరం", "वर्ष"], "Category": ["వర్గం", "श्रेणी"], "Past cases · SI Raghava Rao": ["గత కేసులు · SI రాఘవ రావు", "पिछले केस · SI राघव राव"], "You've been assigned": ["మీకు కేటాయించబడ్డాయి", "आपको सौंपे गए"], "in 2026 so far. 17 are still pending investigation.": ["2026లో ఇప్పటివరకు. 17 ఇంకా దర్యాప్తులో పెండింగ్.", "2026 में अब तक। 17 की जाँच अभी लंबित है।"], "Total cases (2026)": ["మొత్తం కేసులు (2026)", "कुल केस (2026)"], "These are case counts only. This is not a performance profile.": ["ఇవి కేసుల సంఖ్యలు మాత్రమే. ఇది పనితీరు ప్రొఫైల్ కాదు.", "ये केवल केस संख्याएँ हैं। यह प्रदर्शन प्रोफ़ाइल नहीं है।"], "Cases assigned per year": ["సంవత్సరానికి కేటాయించిన కేసులు", "प्रति वर्ष सौंपे गए केस"], "2026 cases by outcome": ["ఫలితం ప్రకారం 2026 కేసులు", "परिणाम अनुसार 2026 के केस"], "Charge sheeted": ["ఛార్జిషీట్ వేయబడింది", "आरोप पत्र दाखिल"], "Closed or other": ["ముగిసినవి లేదా ఇతర", "बंद या अन्य"], "No matching record found": ["సరిపోలే రికార్డు దొరకలేదు", "कोई मिलता रिकॉर्ड नहीं मिला"], "I couldn't find FIR 999/2026 in the records you can view.": ["మీరు చూడగలిగే రికార్డుల్లో FIR 999/2026 దొరకలేదు.", "आपके देखने योग्य रिकॉर्ड में FIR 999/2026 नहीं मिली।"], "Searched": ["శోధించినది", "खोजा गया"], "FIR 999/2026 in CCTNS": ["CCTNS లో FIR 999/2026", "CCTNS में FIR 999/2026"], "Result": ["ఫలితం", "परिणाम"], "No record found in records you can view": ["మీరు చూడగలిగే రికార్డుల్లో రికార్డు దొరకలేదు", "आपके देखने योग्य रिकॉर्ड में कोई रिकॉर्ड नहीं मिला"], "Sources & evidence": ["మూలాలు & సాక్ష్యాలు", "स्रोत और साक्ष्य"], "Confidence": ["విశ్వాసం", "विश्वास"], "Sources": ["మూలాలు", "स्रोत"], "Evidence": ["సాక్ష్యం", "साक्ष्य"], "No linked document for this answer.": ["ఈ సమాధానానికి లింక్ చేసిన పత్రం లేదు.", "इस उत्तर से जुड़ा कोई दस्तावेज़ नहीं।"], "Not searched": ["శోధించనివి", "खोजा नहीं गया"], "None": ["ఏమీ లేదు", "कोई नहीं"], "None for this question": ["ఈ ప్రశ్నకు ఏమీ లేదు", "इस प्रश्न के लिए कोई नहीं"], "Records outside your access": ["మీ యాక్సెస్ బయట ఉన్న రికార్డులు", "आपकी पहुँच से बाहर के रिकॉर्ड"], "Suggestions hidden": ["సూచనలు దాచబడ్డాయి", "सुझाव छिपे हैं"], "Show suggestions": ["సూచనలు చూపించు", "सुझाव दिखाएँ"], "Hide suggestions": ["సూచనలు దాచు", "सुझाव छिपाएँ"], "No matching suggestions.": ["సరిపోలే సూచనలు లేవు.", "कोई मिलता सुझाव नहीं।"], "Find missing mobile IMEI record": ["తప్పిపోయిన మొబైల్ IMEI రికార్డు కనుగొనండి", "गुम मोबाइल IMEI रिकॉर्ड खोजें"], "Show my pending cases": ["నా పెండింగ్ కేసులు చూపించండి", "मेरे लंबित केस दिखाएँ"], "Find FIR 999/2026": ["FIR 999/2026 కనుగొనండి", "FIR 999/2026 खोजें"], "Find FIR 245/2026 at Chikkadpally PS": ["చిక్కడపల్లి PS లో FIR 245/2026 కనుగొనండి", "चिक्कडपल्ली PS में FIR 245/2026 खोजें"], "FIR 245/2026 · Chikkadpally PS": ["FIR 245/2026 · చిక్కడపల్లి PS", "FIR 245/2026 · चिक्कडपल्ली PS"], "FIR 245/2026 · Panjagutta PS": ["FIR 245/2026 · పంజాగుట్ట PS", "FIR 245/2026 · पंजागुट्टा PS"], "FIR 290/2026 · Chikkadpally PS": ["FIR 290/2026 · చిక్కడపల్లి PS", "FIR 290/2026 · चिक्कडपल्ली PS"], "FIR 118/2026 · Chikkadpally PS": ["FIR 118/2026 · చిక్కడపల్లి PS", "FIR 118/2026 · चिक्कडपल्ली PS"], "· No matches yet": ["· ఇంకా సరిపోలికలు లేవు", "· अभी कोई मिलान नहीं"], "English": ["English", "English"], "Watches": ["వాచ్‌లు", "वॉच सूची"], "FIR 245/2026 at Chikkadpally PS is": ["చిక్కడపల్లి PS లో FIR 245/2026", "चिक्कडपल्ली PS में FIR 245/2026"], "FIR 245/2026 at Panjagutta PS is": ["పంజాగుట్ట PS లో FIR 245/2026", "पंजागुट्टा PS में FIR 245/2026"], "Chikkadpally PS · FIR-CKP-245-2026/U3 · Today, 11:05 AM": ["చిక్కడపల్లి PS · FIR-CKP-245-2026/U3 · ఈరోజు, 11:05 AM", "चिक्कडपल्ली PS · FIR-CKP-245-2026/U3 · आज, 11:05 AM"], "Chain snatching · assigned to you · Today, 09:30 AM": ["చైన్ స్నాచింగ్ · మీకు కేటాయించబడింది · ఈరోజు, 09:30 AM", "चेन स्नैचिंग · आपको सौंपा गया · आज, 09:30 AM"], "Stolen-vehicle register · VSR-2026-0412 · Yesterday, 4:45 PM": ["దొంగిలించిన వాహనాల రిజిస్టర్ · VSR-2026-0412 · నిన్న, 4:45 PM", "चोरी वाहन रजिस्टर · VSR-2026-0412 · कल, 4:45 PM"], "CCTNS sync paused 11:00 PM – 1:00 AM · Today, 08:15 AM": ["CCTNS సమకాలీకరణ 11:00 PM – 1:00 AM నిలిపివేయబడుతుంది · ఈరోజు, 08:15 AM", "CCTNS सिंक 11:00 PM – 1:00 AM रुका रहेगा · आज, 08:15 AM"], "Identity verification now available · 2 days ago": ["గుర్తింపు ధృవీకరణ ఇప్పుడు అందుబాటులో ఉంది · 2 రోజుల క్రితం", "पहचान सत्यापन अब उपलब्ध · 2 दिन पहले"], "Registered 12 Mar 2026": ["నమోదు 12 మార్చి 2026", "पंजीकृत 12 मार्च 2026"], "Registered 04 Apr 2026": ["నమోదు 04 ఏప్రిల్ 2026", "पंजीकृत 04 अप्रैल 2026"], "All caught up": ["అన్నీ చూశారు", "सब देख लिया"], "Yesterday, 4:45 PM": ["నిన్న, 4:45 PM", "कल, 4:45 PM"], "· Today, 11:05 AM": ["· ఈరోజు, 11:05 AM", "· आज, 11:05 AM"], "· Today, 09:30 AM": ["· ఈరోజు, 09:30 AM", "· आज, 09:30 AM"], "Crime heatmap · Chikkadpally PS area": ["నేర హీట్‌మ్యాప్ · చిక్కడపల్లి PS ప్రాంతం", "अपराध हीटमैप · चिक्कडपल्ली PS क्षेत्र"], "Where crime happens most · 2026": ["నేరాలు ఎక్కువగా జరిగే ప్రాంతాలు · 2026", "अपराध सबसे अधिक कहाँ · 2026"], "Fewer cases": ["తక్కువ కేసులు", "कम केस"], "More cases": ["ఎక్కువ కేసులు", "अधिक केस"], "PS boundary (approx.)": ["PS సరిహద్దు (సుమారు)", "PS सीमा (अनुमानित)"], "Top hotspots": ["ప్రధాన హాట్‌స్పాట్‌లు", "प्रमुख हॉटस्पॉट"], "Locality": ["ప్రాంతం", "इलाका"], "Main crime": ["ప్రధాన నేరం", "मुख्य अपराध"], "Peak time": ["అధిక సమయం", "चरम समय"], "Geo-tagged FIRs": ["జియో-ట్యాగ్ FIRలు", "जियो-टैग FIR"], "Busiest time": ["అత్యంత రద్దీ సమయం", "सबसे व्यस्त समय"], "Show crime heatmap for Chikkadpally PS area": ["చిక్కడపల్లి PS ప్రాంత నేర హీట్‌మ్యాప్ చూపించండి", "चिक्कडपल्ली PS क्षेत्र का अपराध हीटमैप दिखाएँ"], "This year": ["ఈ సంవత్సరం", "इस वर्ष"], "Last quarter": ["గత త్రైమాసికం", "पिछली तिमाही"], "Last year": ["గత సంవత్సరం", "पिछला वर्ष"], "Busiest:": ["అత్యంత రద్దీ:", "सबसे व्यस्त:"]};
+const L10RX=[[/^(\d+) hits?$/,m=>({te:m[1]+" హిట్‌లు",hi:m[1]+" हिट"})],[/^(\d+) active$/,m=>({te:m[1]+" యాక్టివ్",hi:m[1]+" सक्रिय"})],[/^Show (\d+) results?$/,m=>({te:m[1]+" ఫలితాలు చూపించు",hi:m[1]+" परिणाम दिखाएँ"})],[/^Sources: (.*)$/,m=>({te:"మూలాలు: "+m[1],hi:"स्रोत: "+m[1]})],[/^For: (.*)$/,m=>({te:"దీని కోసం: "+(L10N[m[1]]?L10N[m[1]][0]:m[1]),hi:"इसके लिए: "+(L10N[m[1]]?L10N[m[1]][1]:m[1])})],[/^(\d+) of (\d+)$/,m=>({te:m[2]+" లో "+m[1],hi:m[2]+" में से "+m[1]})]];
+function l10nAOS(){if(S.lang==="en")return;const li=S.lang==="te"?0:1;const root=document.querySelector(".app")||document.body;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const todo=[];while(n=w.nextNode()){const pe=n.parentElement;if(!pe||pe.closest("script,style,textarea,.bubble,.mono"))continue;const raw=n.nodeValue,t=raw.trim();if(!t)continue;let r=L10N[t]?L10N[t][li]:null;if(!r){for(const[rx,f]of L10RX){const m=t.match(rx);if(m){r=f(m)[S.lang];break}}}if(r&&r!==t)todo.push([n,raw.replace(t,r)])}todo.forEach(([n,v])=>n.nodeValue=v)}
+function recentH(){let k=1;const n=rsfN();const list=RECENT.flatMap(g=>g.items.filter(r=>rsPass(g.g,r)).map(r=>({...r,g:g.g})));
+ return`<div class="rswrap"><p class="sl rsh" style="--d:0">${ic("clock",13)}<span>${t_("rec")}</span><button class="rsfb ${n?"on":""}" data-rsf="1" aria-expanded="${!!S.rsfOpen}" aria-label="Filter recent searches${n?`, ${n} active`:""}" data-tip="Filter">${ic("filter",16)}${n?`<i>${n}</i>`:""}</button></p>
+ ${S.rsfOpen?`<div class="rspop" role="dialog" aria-label="Filter recent searches"><div class="rskwbar">${ic("search",15)}<input class="rskwin" type="text" placeholder="Search chat titles…" aria-label="Search chat titles" value="${E(S.rsf.kw)}" data-rskw="1"></div><div class="rsg"><p>Keywords</p><div class="rsc">${(S.rskwMore?RKW:RKW.slice(0,RKW_MIN)).map(w=>`<button class="rschip" aria-pressed="${S.rsf.kw.toLowerCase()===w.toLowerCase()}" data-rskwset="${E(w)}">${w}</button>`).join("")}</div>${RKW.length>RKW_MIN?`<button class="rskwmore" data-rskwmore="1" aria-expanded="${!!S.rskwMore}">${S.rskwMore?"View less":"View more"}</button>`:""}</div>${[["d","Date"]].map(([kk,tt])=>`<div class="rsg"><p>${tt}</p><div class="rsc">${RSF[kk].map(([v,l])=>`<button class="rschip" aria-pressed="${S.rsf[kk]===v}" data-rsfset="${kk}:${v}">${l}</button>`).join("")}</div></div>`).join("")}
+  <div class="rsfoot"><button class="btn sm" data-rsfclear="1" ${n?"":"disabled"}>Clear</button><button class="btn sm p" data-rsf="1">Show ${list.length} result${list.length===1?"":"s"}</button></div></div>`:""}
+ ${n&&!S.rsfOpen?`<div class="rsact">${["d","st","ty"].filter(kk=>S.rsf[kk]!=="any").map(kk=>{const l=RSF[kk].find(x=>x[0]===S.rsf[kk])[1];return`<button class="rstag" data-rsfset="${kk}:any" aria-label="Remove filter ${l}">${l}${ic("x",11)}</button>`}).join("")}${S.rsf.kw?`<button class="rstag" data-rskwset="" aria-label="Remove keyword ${E(S.rsf.kw)}">${E(S.rsf.kw)}${ic("x",11)}</button>`:""}</div>`:""}
+ ${(()=>{const nm=S.chatId==="__new"?S.msgs:(S.hist.__new||[]);return nm.length?`<button class="nv ri cur" data-rc="__new" style="--d:${k++}" ${S.tab==="a"&&S.chatId==="__new"?'aria-current="page"':""}><span class="ric">${ic("shield",15)}</span><span class="rc">${E(nm[0].t)}</span><span class="live" aria-label="current"></span></button>`:""})()}
+ ${list.length?list.map(r=>`<button class="nv ri" data-rc="${E(r.t)}" style="--d:${k++}" title="${E(r.t)}" ${S.tab==="a"&&S.chatId===r.t?'aria-current="page"':""}><span class="ric">${ic(r.i,15)}</span><span class="rc">${r.t}</span><small class="rsage">${RAGE[r.g]}</small></button>`).join(""):`<p class="rsempty">No searches match these filters. <button data-rsfclear="1">Clear filters</button></p>`}</div>`}
+const RECENT = [
+  {g:"Today", gi:"sun", items:[
+    {t:"Cases with no update in 30 days", i:"clock", q:"Which cases have not received investigation updates in 30 days?"},
+    {t:"Vehicle TS09AB1234 check",        i:"car",   q:"Check vehicle TS09AB1234"}
+  ]},
+  {g:"This week", gi:"cal", items:[
+    {t:"Past cases at Chikkadpally PS",   i:"chart", q:"Show past cases at this police station (chart)"},
+    {t:"Missing mobile IMEI lookup",      i:"phone", q:"Find missing mobile IMEI record"},
+    {t:"Charge sheet readiness · FIR 245", i:"check", q:"Show charge sheet readiness and pending documents for FIR 245/2026"}
+  ]},
+  {g:"Last month", gi:"archive", items:[
+    {t:"FIR 999/2026 lookup",             i:"file",  q:"Find FIR 999/2026"},
+    {t:"My pending cases",                i:"folder",q:"Show my pending cases"},
+    {t:"My cases by outcome",             i:"chart", q:"Show my past cases by outcome (chart)"}
+  ]}
+];
+const LOGO = (s,cls="") => `<svg class="logo-s ${cls}" width="${s}" height="${s}" viewBox="10 10 80 80" aria-hidden="true"><path class="sw1" d="M44 14C58 12 74 20 82 36C84 41 84 45 83 48C76 40 64 30 50 24C44 21 42 18 44 14Z" fill="currentColor"/><path class="sw2" d="M29 19C22 24 16 30 17 36C18 44 28 48 40 52C54 57 66 62 69 70C70 73 70 75 69 77C77 70 82 62 80 55C75 47 62 44 50 40C38 36 30 32 29 26C28 23 28 21 29 19Z" fill="currentColor"/><path class="sw3" d="M13 48C12 62 20 74 32 80C40 84 48 84 53 82C56 80 55 77 52 75C44 70 30 68 22 60C17 56 14 52 13 48Z" fill="currentColor"/></svg>`;
+const AVATAR = `<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><rect width="64" height="64" fill="#D9E4F4"/><path d="M6 64c3-12 13-17 26-17s23 5 26 17z" fill="#B49A62"/><path d="M26 47l6 9 6-9" fill="#9C8350"/><path d="M27 47l5 7 5-7" fill="#E9E1CF"/><rect x="12" y="52" width="9" height="3" rx="1" fill="#7A6438"/><rect x="43" y="52" width="9" height="3" rx="1" fill="#7A6438"/><rect x="28" y="38" width="8" height="10" rx="3" fill="#B97E52"/><ellipse cx="32" cy="31" rx="11" ry="12" fill="#C98C5D"/><ellipse cx="21" cy="32" rx="2" ry="3" fill="#BC7F51"/><ellipse cx="43" cy="32" rx="2" ry="3" fill="#BC7F51"/><circle cx="28" cy="31" r="1.3" fill="#2B1D12"/><circle cx="36" cy="31" r="1.3" fill="#2B1D12"/><path d="M27 37.5c2-1.3 3.5-1.3 5-.4 1.5-.9 3-.9 5 .4-2 1.3-3.5 1.5-5 .6-1.5.9-3 .7-5-.6z" fill="#2B1D12"/><path d="M29 41c2 1 4 1 6 0" stroke="#8A5232" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M19 24c0-8 6-12 13-12s13 4 13 12z" fill="#8F7645"/><path d="M18 24.5h28c0 2-3 3-14 3s-14-1-14-3z" fill="#2E261A"/><circle cx="32" cy="18.5" r="2.6" fill="#E3B341"/><circle cx="32" cy="18.5" r="1.2" fill="#B5832A"/></svg>`;
+
+const FIR = {
+  Chikkadpally: {reg:"12 Mar 2026", sec:"BNS 303(2)", st:"Under investigation",           io:"SI Raghava Rao"},
+  Panjagutta:   {reg:"04 Apr 2026", sec:"BNS 318(4)", st:"Charge sheet being prepared", io:"SI A. Rao"}
+};
+const STEPS = ["Understanding question","Searching authorised records","Matching relevant records","Preparing the answer"];
+
+const DOCD = {
+  firChikkadpally:{t:"FIR 245/2026 record · Chikkadpally PS",sys:"CCTNS",id:"FIR-CHI-245-2026",ts:"03 Nov 2026 10:40",L:[["FIR number","245/2026"],["Police Station","Chikkadpally"],["Registered","12 Mar 2026"],["Crime sections","BNS 303(2)"],["Current status","Under investigation"],["Investigating Officer","SI Raghava Rao"]],h:4},
+  firPanjagutta: {t:"FIR 245/2026 record · Panjagutta PS", sys:"CCTNS",id:"FIR-PAN-245-2026",ts:"03 Nov 2026 10:40",L:[["FIR number","245/2026"],["Police Station","Panjagutta"],["Registered","04 Apr 2026"],["Crime sections","BNS 318(4)"],["Current status","Charge sheet being prepared"],["Investigating Officer","SI A. Rao"]],h:4},
+  diary:{t:"Case diary entry · 02 Nov 2026",sys:"CCTNS",id:"CD-CHI-245-2026-07",ts:"02 Nov 2026 17:20",L:[["Entry date","02 Nov 2026"],["Prepared by","SI Raghava Rao"],["Entry","Statement of witness recorded. Forensic report requested."]],h:2},
+  rd:   {t:"Completeness check · FIR 245/2026",sys:"Case workspace",id:"FIR-CHI-245-2026/RD",ts:"03 Nov 2026 10:40",L:[["Readiness","68%"],["Pending item 1","Statement of additional witnesses"],["Pending item 2","Forensic report"]],h:1},
+  cl:   {t:"IO caseload summary",sys:"CCTNS",id:"FIR-CHI-245-2026",ts:"03 Nov 2026 10:40",L:[["Total cases","41"],["Pending cases","17"],["Changed since last view","18 → 17 at 10:40"]],h:1},
+  nu:   {t:"Case diary dates extract",sys:"CCTNS",id:"Extract 03 Nov 2026",ts:"03 Nov 2026 10:45",L:[["FIR 118/2026","Last update 04 Oct 2026 (31 days)"],["FIR 171/2026","Last update 28 Sep 2026 (37 days)"],["FIR 203/2026","Last update 01 Oct 2026 (34 days)"]],h:1},
+  veh:  {t:"Stolen-vehicle register entry VSR-2026-0412",sys:"Vehicle register",id:"VSR-2026-0412",ts:"03 Nov 2026 10:52",L:[["Vehicle number","TS09AB1234"],["Status","Stolen"],["Reported","28 Oct 2026"],["Owner details","Not shown: VAHAN data is not connected"]],h:1},
+  mob:  {t:"CCTNS mobile record · FIR 118/2026",sys:"CCTNS",id:"FIR-CHI-118-2026",ts:"03 Nov 2026 10:52",L:[["IMEI","35•••••• (masked)"],["Reported","25 Oct 2026"],["Last known location","Not available: CEIR and IPDR are not connected"]],h:2},
+  heat: {t:"Geo-tagged FIRs · Chikkadpally PS",sys:"CCTNS (geo-tagged FIRs)",id:"GEO-CHI-2026",ts:"03 Nov 2026 11:00",L:[["Scope","Chikkadpally PS jurisdiction"],["Period","01 Jan – 03 Nov 2026"],["Geo-tagged FIRs","243 of 287"],["Method","FIR place of occurrence, grouped by locality"]],h:2},
+  aggS: {t:"Case counts · Chikkadpally PS",sys:"CCTNS (aggregated)",id:"AGG-CHI-2022-2026",ts:"03 Nov 2026 10:58",L:[["Scope","Police Station"],["Cases in 2026 to date","287"],["Method","Registered FIRs counted by year and category"]],h:1},
+  aggO: {t:"Case counts · SI Raghava Rao",sys:"CCTNS (aggregated)",id:"AGG-IO-RAO-2023-2026",ts:"03 Nov 2026 10:58",L:[["Scope","Cases assigned to the IO"],["Total cases","41"],["Method","Assigned FIRs counted by year and status"]],h:1}
+};
+
+const SYS = [
+  {n:"CCTNS",                st:"t-f", sl:"Connected",     w:"FIR records · case diary · charge sheet · IO assignments"},
+  {n:"Vehicle Register",     st:"t-f", sl:"Connected",     w:"Stolen-vehicle register · registered-vehicle data"},
+  {n:"Passport / FRRO",      st:"t-p", sl:"Read-only",     w:"Identity verification only — no travel history"},
+  {n:"VAHAN (MoRTH)",        st:"t-r", sl:"Not connected", w:"Owner name and address from registration plate"},
+  {n:"CEIR (DoT)",           st:"t-r", sl:"Not connected", w:"IMEI tracking · stolen-handset registry"},
+  {n:"Operator IPDR / CDR",  st:"t-r", sl:"Not connected", w:"Call-data records · internet session logs"},
+  {n:"Bank records",         st:"t-r", sl:"Not connected", w:"Financial records · account freeze requests"}
+];
+const PERM = [
+  ["View FIR records","t-f","Own PS + assigned"],["Case diary access","t-f","Assigned cases"],
+  ["Download FIR (PDF)","t-f","Watermarked"],["Edit / update FIR","t-p","SHO approval"],
+  ["Cross-PS FIR access","t-n","Read-only"],["Classified records","t-r","No access"]
+];
+
+/* ── STATE ── */
+let S;
+const init = () => S = {
+  tab:"a", msgs:[], ctx:null,
+  w:[
+    {n:"FIR 245/2026 · Chikkadpally PS",    fir:"FIR-CKP-245-2026", on:true,  hits:3, last:"Today, 11:05 AM"},
+    {n:"FIR 290/2026 · Chikkadpally PS",    fir:"FIR-CKP-290-2026", on:true,  hits:1, last:"Today, 09:30 AM"},
+    {n:"FIR 118/2026 · Chikkadpally PS",    fir:"FIR-CHI-118-2026", on:true,  hits:0, last:"No matches yet"},
+    {n:"Vehicle TS09AB1234 register match", fir:null,               on:false, hits:1, last:"Yesterday, 4:45 PM"}
+  ],
+  notes:[
+    {id:"n1", ty:"watch", n:"FIR 245/2026 status update", detail:"Chikkadpally PS · FIR-CKP-245-2026/U3", ts:"Today, 11:05 AM", unread:true,
+      popup:{tag:"t-u", tagLabel:"Update", rows:[["FIR Number","245/2026"],["Police Station","Chikkadpally PS"],["Reference","FIR-CKP-245-2026/U3"],["Update type","Under investigation → Charge-sheet filed"],["Updated on","09 Nov 2026, 11:03 AM"],["Updated by","SI Raghava Rao"],["Source","CCTNS"]]}},
+    {id:"n3", ty:"watch", n:"Watch matched: Vehicle TS09AB1234", detail:"Stolen-vehicle register · VSR-2026-0412", ts:"Yesterday, 4:45 PM", unread:false,
+      popup:{tag:"t-p", tagLabel:"Watch hit", rows:[["Vehicle","TS09AB1234"],["Make / Model","Maruti Suzuki Swift (White)"],["Status","Reported stolen"],["Register","Stolen-vehicle register"],["Reference","VSR-2026-0412"],["Reported on","28 Oct 2026"],["Source","Vehicle Register"]]}},
+    {id:"n4", ty:"system", n:"Scheduled maintenance tonight", detail:"CCTNS sync paused 11:00 PM – 1:00 AM", ts:"Today, 08:15 AM", unread:true,
+      popup:{tag:"t-p", tagLabel:"System", rows:[["Service","CCTNS data sync"],["Window","09 Nov 2026, 11:00 PM – 10 Nov, 1:00 AM"],["Impact","Searches show records as of 11:00 PM"],["Action needed","None"],["Issued by","SP Tech Cell"]]}},
+    {id:"n5", ty:"system", n:"Passport / FRRO connected (read-only)", detail:"Identity verification now available", ts:"2 days ago", unread:false,
+      popup:{tag:"t-n", tagLabel:"System", rows:[["Source","Passport / FRRO"],["Access","Read-only · identity verification"],["Not included","Travel history"],["Effective","07 Nov 2026"],["Issued by","SP Tech Cell"]]}}
+  ],
+  notifOpen:false, ev:-1, draft:"", err:"", voice:null,
+  panel:null,                       // null | "src" | "acc"
+  side: innerWidth > 820, sideAnim:true, rsf:{d:"any",st:"any",ty:"any",kw:""}, rskwMore:false, rsfOpen:false, chatId:"__new", hist:{}, sugOpen:true, lang:"en", langOpen:false, photo:(()=>{try{return localStorage.getItem("ao-photo")}catch(_){return null}})()
+};
+
+/* ── HELPERS ── */
+const cf  = n => `<span class="cf" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"f":""}"></i>`).join("")}</span>`;
+const lab = n => ["Not applicable","Very low","Low","Medium","High","Very high"][n];
+const CSCALE=[[5,"Very high","Exact match from the system of record"],[4,"High","Authoritative source — one record or an aggregate"],[3,"Medium","Matched, but a needed source wasn't connected"],[2,"Low","Weak or indirect match — treat as a lead"],[1,"Very low","Very uncertain — verify before use"]];
+function whyFor(e){if(e.why)return e.why;const p=[];if(/not connected/i.test(e.av||""))p.push("a needed source wasn't connected");if(e.ns&&!/^none/i.test(e.ns))p.push(e.ns+" not cross-checked");return p.length?("Lowered because "+p.join(" and ")+"."):"Exact match from a connected source of record."}
+const ev  = (src,sys,id,ts,conf,ns,av,why) => ({src,sys,id,ts,conf,ns,av,why});
+
+function docsFor(m) {
+  if(m.k==="sel") return["firChikkadpally","firPanjagutta"];
+  const T = m.title||"";
+  if(/Crime heatmap/.test(T)) return["heat"];
+  if(/Past cases · Chikkadpally/.test(T)) return["aggS"];
+  if(/Past cases · SI Raghava Rao/.test(T))   return["aggO"];
+  if(/Charge sheet readiness/.test(T))    return["rd"];
+  const q = T.match(/^FIR 245\/2026 · (\w+) PS/);
+  if(q) return["fir"+q[1],"diary"];
+  if(/caseload/.test(T)) return["cl"];
+  if(/no investigation update/.test(T))  return["nu"];
+  if(/Vehicle check/.test(T))            return["veh"];
+  if(/Missing mobile/.test(T))           return["mob"];
+  return[];
+}
+const docTable = (D,n) => `<div class="box"><table class="kv"><caption class="sr">${D.t}</caption><tbody>${D.L.slice(0,n||99).map((r,i)=>`<tr ${i===D.h?'class="hlr"':""}><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</tbody></table></div>`;
+
+function openDoc(k,op) {
+  const D = DOCD[k];
+  const d = document.createElement("dialog");
+  d.setAttribute("aria-labelledby","dh");
+  d.style.width="min(560px,calc(100vw - 32px))";
+  d.innerHTML=`<h2 id="dh">${D.t}</h2><p class="hint" style="margin-bottom:16px"><span class="mono">${D.id}</span> · ${D.sys} · ${D.ts}</p>${docTable(D)}<p class="hint" id="os" style="margin-top:10px">Highlighted row was used in the answer.</p><div class="dfoot"><button class="btn" id="dx">Open in ${D.sys}</button><button class="btn p" id="dc">Done</button></div>`;
+  $("#dlg").appendChild(d); d.showModal();
+  const close=()=>{d.close();d.remove();op&&op.focus&&op.focus()};
+  d.addEventListener("cancel",e=>{e.preventDefault();close()});
+  d.querySelector("#dc").onclick=close;
+  d.querySelector("#dx").onclick=()=>{d.querySelector("#os").textContent="Opening the source system is outside this prototype.";say("Outside this demo.")};
+  d.querySelector("#dc").focus();
+  say("Document preview opened.");
+}
+
+/* ── CHARTS ── */
+const PAL = ["var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c5)"];
+function barSvg(c) {
+  const d=c.d, mx=Math.max(...d.map(x=>x[1])), W=320, gp=(W-20)/d.length, bw=Math.min(36,gp-14);
+  let o=`<svg viewBox="0 0 ${W} 200" width="100%" role="img" aria-label="${c.alt}"><line x1="10" y1="168" x2="${W-10}" y2="168" style="stroke:var(--line2)"/>`;
+  d.forEach((x,i)=>{const h=Math.round(x[1]/mx*130),cx=10+i*gp+(gp-bw)/2;o+=`<rect x="${cx}" y="${168-h}" width="${bw}" height="${h}" rx="4" style="fill:var(--c1)"/><text x="${cx+bw/2}" y="${161-h}" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--fg)">${x[1]}</text><text x="${cx+bw/2}" y="186" text-anchor="middle" font-size="11" style="fill:var(--fg3)">${x[0]}</text>`});
+  return o+`</svg><p class="hint" style="font-size:.75rem">${c.unit}</p>`;
+}
+function pieSvg(c) {
+  const tot=c.d.reduce((a,x)=>a+x[1],0);
+  let a0=-Math.PI/2, o=`<svg viewBox="0 0 200 200" width="130" height="130" role="img" aria-label="${c.alt}">`;
+  c.d.forEach((x,i)=>{const a1=a0+x[1]/tot*2*Math.PI,lg=a1-a0>Math.PI?1:0,Pt=a=>[(100+90*Math.cos(a)).toFixed(1),(100+90*Math.sin(a)).toFixed(1)],A=Pt(a0),B=Pt(a1);o+=`<path d="M100 100 L${A[0]} ${A[1]} A90 90 0 ${lg} 1 ${B[0]} ${B[1]} Z" style="fill:${PAL[i%5]};stroke:var(--surface);stroke-width:3"/>`;a0=a1});
+  return o+`<circle cx="100" cy="100" r="52" style="fill:var(--surface)"/><text x="100" y="98" text-anchor="middle" font-size="26" font-weight="600" style="fill:var(--fg)">${tot}</text><text x="100" y="120" text-anchor="middle" font-size="12" style="fill:var(--fg3)">total</text></svg>`;
+}
+const legend = c => {
+  const tot=c.d.reduce((a,x)=>a+x[1],0);
+  return`<ul class="leg">${c.d.map((x,i)=>`<li><span class="sw" style="background:${PAL[i%5]}"></span>${x[0]} <span class="hint">${x[1]} · ${Math.round(x[1]/tot*100)}%</span></li>`).join("")}</ul>`;
+};
+const chartsH = cs => `<div class="charts" style="margin-top:14px">${cs.map(c=>`<figure><figcaption>${c.t}</figcaption>${c.k==="bar"?barSvg(c):`<div class="pie">${pieSvg(c)}${legend(c)}</div>`}</figure>`).join("")}</div><details><summary>View chart data as table</summary>${cs.map(c=>`<p class="cap">${c.t}</p><div class="box"><table class="dt"><thead><tr><th scope="col">${c.k==="bar"?"Year":"Category"}</th><th scope="col">Cases</th></tr></thead><tbody>${c.d.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join("")}</tbody></table></div>`).join("")}</details>`;
+
+/* ── ROUTING ── */
+function firCard(ps) {
+  S.ctx={ps};
+  const f=FIR[ps];
+  const rows=[["FIR number","245/2026"],["Police Station",ps],["Registered",f.reg],["Crime sections",f.sec],["Current status",f.st],["Investigating Officer",f.io],["Last update","Case diary entry on 02 Nov 2026"],["Pending documents","Statement of additional witnesses · Forensic report"]];
+  return{k:"a",tag:"Found",tc:"t-f",title:"FIR 245/2026 · "+ps+" PS",lead:`FIR 245/2026 at ${ps} PS is <strong>${f.st.toLowerCase()}</strong>. Here are the details from CCTNS.`,rows,w:"FIR 245/2026 "+ps+" updates",ev:ev("FIR record","CCTNS","FIR-"+ps.slice(0,3).toUpperCase()+"-245-2026","03 Nov 2026 10:40",4,"None for this question","CCTNS connected","Exact FIR match in CCTNS, the system of record. Single authoritative source, so High rather than Very high.")};
+}
+function chartRoute(t) {
+  if(/officer|raghava|\bmy\b/i.test(t)) return[{k:"a",tag:"Found",tc:"t-f",title:"Past cases · SI Raghava Rao",lead:"You've been assigned <strong>41 cases</strong> in 2026 so far. 17 are still pending investigation.",rows:[["Period","2023 to 3 Nov 2026"],["Scope","Cases assigned to you"],["Total cases (2026)","41"]],note:"These are case counts only. This is not a performance profile.",charts:[{k:"bar",t:"Cases assigned per year",unit:"2026 is year to date",d:[["2023",38],["2024",44],["2025",49],["2026",41]],alt:"Bar chart of cases assigned to SI Raghava Rao"},{k:"pie",t:"2026 cases by outcome",d:[["Charge sheeted",14],["Pending",17],["Closed or other",10]],alt:"Pie chart: 14 charge sheeted, 17 pending, 10 closed"}],w:"My past cases",ev:ev("Case counts (aggregated)","CCTNS","AGG-IO-RAO-2023-2026","03 Nov 2026 10:58",4,"None for this question","CCTNS connected")}];
+  return[{k:"a",tag:"Found",tc:"t-f",title:"Past cases · Chikkadpally PS",lead:"Chikkadpally PS has registered <strong>287 cases</strong> in 2026 so far. Theft is the largest category.",rows:[["Period","2022 to 3 Nov 2026"],["Scope","Police Station"],["Cases in 2026 to date","287"]],charts:[{k:"bar",t:"Cases registered per year",unit:"2026 is year to date",d:[["2022",312],["2023",341],["2024",298],["2025",355],["2026",287]],alt:"Bar chart of cases at Chikkadpally PS"},{k:"pie",t:"2026 cases by category",d:[["Theft",109],["Chain snatching",52],["NDPS",40],["POCSO",17],["Other",69]],alt:"Pie chart of 287 cases in 2026"}],w:"Past cases at Chikkadpally PS",ev:ev("Case counts (aggregated)","CCTNS","AGG-CHI-2022-2026","03 Nov 2026 10:58",4,"None for this question","CCTNS connected")}];
+}
+const HOTP={
+ ytd:{lab:"This year",per:"01 Jan – 03 Nov 2026",geo:"243 of 287 (85%)",busy:"18:00–22:00 · weekdays",cnt:[58,46,34,27,19]},
+ q:{lab:"Last quarter",per:"Jul – Sep 2026",geo:"64 of 76 (84%)",busy:"19:00–22:00 · Fri–Sun",cnt:[18,14,11,9,5]},
+ ly:{lab:"Last year",per:"Jan – Dec 2025",geo:"291 of 355 (82%)",busy:"18:00–21:00 · weekdays",cnt:[71,52,38,22,25]}};
+const HOTB=[{n:"RTC X Roads",la:17.4058,lo:78.4963,x:330,y:150,top:"Chain snatching",pk:"19:00–22:00"},{n:"Chikkadpally bus stop",la:17.4021,lo:78.4942,x:240,y:215,top:"Chain snatching · theft",pk:"18:00–21:00"},{n:"Ashok Nagar",la:17.4036,lo:78.4880,x:440,y:255,top:"Vehicle theft",pk:"22:00–02:00"},{n:"Narayanguda flyover",la:17.3963,lo:78.4870,x:500,y:115,top:"Mobile theft",pk:"17:00–20:00"},{n:"Indira Park road",la:17.4118,lo:78.4858,x:150,y:105,top:"Assault · NDPS",pk:"20:00–23:00"}];
+function hots(){const P=HOTP[S.heatP||"ytd"];return HOTB.map((h,i)=>({...h,c:P.cnt[i]}))}
+const HOT=HOTB;
+function heatAns(){return{k:"a",tag:"Found",tc:"t-f",title:"Crime heatmap · Chikkadpally PS area",lead:"Crime is most concentrated around <strong>RTC X Roads</strong> and the <strong>Chikkadpally bus stop</strong>. Switch the period below to compare this year, last quarter and last year.",
+ rows:[],heat:true,note:"Based on the place of occurrence in each FIR. FIRs without a usable location are not shown.",
+ ev:ev("Geo-tagged FIRs","CCTNS (geo-tagged FIRs)","GEO-CHI-2026","03 Nov 2026 11:00",4,"Patrol logs and CCTV coverage maps","CCTNS connected"),w:"Chikkadpally PS crime hotspots"}}
+
+function heatColor(t){return t<.12?null:t<.3?"#FDE68A":t<.5?"#FBBF24":t<.7?"#F59E0B":t<.85?"#EF4444":"#B91C1C"}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.heatFull){S.heatFull=false;draw()}});
+function initHeatMaps(){if(!window.L)return;document.querySelectorAll('[data-lmap]').forEach(el=>{if(el._m)return;const wrap=el.closest('.hmapwrap');const HOT=hots(),mode=el.dataset.lmap,pts=incidents();
+ const m=L.map(el,{zoomControl:true,scrollWheelZoom:!!S.heatFull,attributionControl:true});el._m=m;m.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');m.fitBounds(L.latLngBounds(HOT.map(h=>[h.la,h.lo])).pad(0.12));
+ const tl=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,subdomains:"abc",attribution:'&copy; OpenStreetMap contributors'}).addTo(m);
+ let ok=false;tl.on('tileload',()=>{if(!ok){ok=true;wrap.classList.add('mlive');setTimeout(()=>m.invalidateSize(),0)}});
+ L.polygon([[17.4135,78.4815],[17.4140,78.5020],[17.3925,78.5035],[17.3915,78.4820]],{color:"#3B62F0",weight:1.5,dashArray:"6 4",fill:false,interactive:false}).addTo(m);
+ if(mode==="heat"){const la0=17.388,la1=17.420,lo0=78.476,lo1=78.509,W=900,H=Math.round(W*(la1-la0)*111/((lo1-lo0)*106));
+  const img=heatImg(pts.map(p=>({px:(p.lo-lo0)/(lo1-lo0)*W,py:(la1-p.la)/(la1-la0)*H})),W,H,48);if(img)L.imageOverlay(img,[[la0,lo0],[la1,lo1]],{opacity:1,interactive:false}).addTo(m);
+  HOT.forEach((h,i)=>{L.marker([h.la,h.lo],{icon:L.divIcon({className:"hpin",html:`<span>${i+1}</span><b>${h.n} · ${h.c}</b>`,iconSize:[22,22],iconAnchor:[11,11]})}).addTo(m)})}
+ else{const g=L.layerGroup().addTo(m);const fp=ctPts();const redraw=()=>{g.clearLayers();clusterize(fp,96,p=>{const q=m.latLngToLayerPoint([p.la,p.lo]);return[q.x,q.y]}).forEach(c=>{const ll=m.layerPointToLatLng([c.x,c.y]);
+   if(c.n===1){L.marker(ll,{icon:L.divIcon({className:"clpin",html:'<svg width="18" height="26" viewBox="-9 -26 18 27"><path d="M0 0c-5-7-9-11-9-16a9 9 0 0 1 18 0c0 5-4 9-9 16z" style="fill:'+CTN[c.pts[0].ct][2]+'"/><circle cy="-16" r="3.2"/></svg>',iconSize:[18,26],iconAnchor:[9,26]})}).bindTooltip(`<div class="hctipin">${clInfo(c)}</div>`,{direction:"top",className:"hctl-tt",offset:[0,-24]}).addTo(g);return}
+   const r=Math.round(Math.min(56,24+Math.sqrt(c.n)*4));L.marker(ll,{icon:L.divIcon({className:"clm "+clCol(c.n),html:`<span style="width:${r}px;height:${r}px">${fmtK(c.n)}</span>`,iconSize:[r,r],iconAnchor:[r/2,r/2]})}).on("click",()=>m.setView(ll,Math.min(19,m.getZoom()+2))).bindTooltip(`<div class="hctipin">${clInfo(c)}</div>`,{direction:"top",className:"hctl-tt",offset:[0,-r/2]}).addTo(g)})};
+  m.on("zoomend",redraw);redraw()}
+})}
+/* ---- incidents, heat image, clusters (no paid libraries) ---- */
+const HPX=0.22;/* schematic px per metre */
+function hRand(seed){let x=seed>>>0||1;return()=>{x^=x<<13;x>>>=0;x^=x>>17;x^=x<<5;x>>>=0;return x/4294967296}}
+const CTY=[["cs","Chain snatching","#7C3AED"],["mt","Mobile theft","#0891B2"],["vt","Vehicle theft","#D97706"],["th","Theft","#4B5563"],["as","Assault","#DB2777"],["nd","NDPS","#047857"]];
+const CTN=Object.fromEntries(CTY.map(c=>[c[0],c]));
+const CTW={"RTC X Roads":{cs:.6,mt:.15,th:.15,as:.1},"Chikkadpally bus stop":{cs:.5,th:.3,mt:.2},"Ashok Nagar":{vt:.65,th:.2,cs:.15},"Narayanguda flyover":{mt:.6,cs:.2,th:.2},"Indira Park road":{as:.45,nd:.35,th:.2},"Other":{th:.35,vt:.2,mt:.2,cs:.15,as:.1}};
+function pickCT(w,r){let acc=0;for(const k in w){acc+=w[k];if(r<=acc)return k}return Object.keys(w)[0]}
+function ctPts(){const all=incidents(),f=S.heatCT||[];return f.length?all.filter(p=>f.includes(p.ct)):all}
+function incidents(){const key=S.heatP||"ytd";if(incidents.c&&incidents.c.k===key)return incidents.c.v;const R=hRand(key.length*7919+101),g=()=>{let u=0,v=0;while(!u)u=R();while(!v)v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};const out=[];
+ hots().forEach(h=>{for(let k=0;k<h.c;k++){const dx=g()*150,dy=g()*150;out.push({x:h.x+dx*HPX,y:h.y-dy*HPX,la:h.la+dy/111000,lo:h.lo+dx/106000,h:h.n})}});
+ const bg=Math.round(out.length*.12);for(let k=0;k<bg;k++){const x=60+R()*520,y=50+R()*290;out.push({x,y,la:17.418-(y/380)*0.028,lo:78.479+(x/640)*0.027,h:"Other"})}
+ const R2=hRand(key.length*104729+7);out.forEach(p=>p.ct=pickCT(CTW[p.h]||CTW.Other,R2()));incidents.c={k:key,v:out};return out}
+const HRAMP=[[0,[34,197,94,0]],[.18,[34,197,94,.55]],[.4,[234,179,8,.75]],[.62,[249,115,22,.85]],[.82,[239,68,68,.9]],[1,[185,28,28,.95]]];
+function rampAt(t){for(let i=1;i<HRAMP.length;i++){const[a,ca]=HRAMP[i-1],[b,cb]=HRAMP[i];if(t<=b){const f=(t-a)/(b-a);return ca.map((v,k)=>v+(cb[k]-v)*f)}}return HRAMP[HRAMP.length-1][1]}
+/* draws a smooth heat image; pts carry px,py in canvas units */
+function heatImg(pts,W,H,rad){try{const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ pts.forEach(p=>{const gr=x.createRadialGradient(p.px,p.py,0,p.px,p.py,rad);gr.addColorStop(0,"rgba(0,0,0,.16)");gr.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=gr;x.fillRect(p.px-rad,p.py-rad,rad*2,rad*2)});
+ const d=x.getImageData(0,0,W,H),a=d.data;let mx=0;for(let i=3;i<a.length;i+=4)mx=Math.max(mx,a[i]);if(!mx)return"";
+ for(let i=0;i<a.length;i+=4){const t=Math.min(1,a[i+3]/mx);const[r,g,b,al]=rampAt(t);a[i]=r;a[i+1]=g;a[i+2]=b;a[i+3]=Math.round(al*255)}
+ x.putImageData(d,0,0);return c.toDataURL("image/png")}catch(e){return""}}
+function fmtK(n){return n>=1000?(n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,"")+"k":String(n)}
+function clCol(n){return n<10?"cl-g":n<30?"cl-y":"cl-r"}
+function clusterize(pts,cell,getXY){const m=new Map();pts.forEach(p=>{const[x,y]=getXY(p);const k=Math.floor(x/cell)+":"+Math.floor(y/cell);let c=m.get(k);if(!c){c={n:0,x:0,y:0,pts:[]};m.set(k,c)}c.n++;c.x+=x;c.y+=y;c.pts.push(p)});return[...m.values()].map(c=>({...c,x:c.x/c.n,y:c.y/c.n}))}
+function pinSVG(x,y){return`<g class="cl-pin" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="M0 0c-5-7-9-11-9-16a9 9 0 0 1 18 0c0 5-4 9-9 16z"/><circle cy="-16" r="3.2"/><title>1 case</title></g>`}
+function clInfo(c){const by={},bt={};c.pts.forEach(p=>{by[p.h]=(by[p.h]||0)+1;bt[p.ct]=(bt[p.ct]||0)+1});const ar=Object.entries(by).sort((a,b)=>b[1]-a[1]),tr=Object.entries(bt).sort((a,b)=>b[1]-a[1]);const main=HOTB.find(h=>h.n===ar[0][0]);
+ return`<b class="ctn">${c.n} case${c.n>1?"s":""} in this area</b><span class="ctg">By crime type</span>${tr.slice(0,4).map(([k,n])=>`<span class="ctr"><span><i class="ctd" style="background:${CTN[k][2]}"></i>${CTN[k][1]}</span><span>${n}</span></span>`).join("")}<span class="ctg">Localities</span>${ar.slice(0,2).map(([n,k])=>`<span class="ctr"><span>${n==="Other"?"Other localities":n}</span><span>${k}</span></span>`).join("")}${main?`<span class="ctm">Peak time: <b>${main.pk}</b></span>`:""}${c.n>1?`<span class="cth">Click to zoom in</span>`:""}`}
+function ctChips(pts){const f=S.heatCT||[],cnt=k=>pts.filter(p=>p.ct===k).length;
+ return`<div class="hct" role="group" aria-label="Crime type layer"><span class="hctl2">Crime type</span><button data-ct="all" aria-pressed="${!f.length}">All types<span>${pts.length}</span></button>${CTY.map(([k,l,c])=>`<button data-ct="${k}" aria-pressed="${f.includes(k)}" style="--cc:${c}"><i></i>${l}<span>${cnt(k)}</span></button>`).join("")}</div>`}
+function heatH(){const HOT=hots(),P=HOTP[S.heatP||"ytd"],mode=S.heatM||"heat",full=!!S.heatFull;const W=640,H=380;const pts=incidents();const Z=S.hz||{z:1,cx:W/2,cy:H/2},z=Z.z,vw=W/z,vh=H/z,vx=Math.max(0,Math.min(W-vw,Z.cx-vw/2)),vy=Math.max(0,Math.min(H-vh,Z.cy-vh/2)),k=1/z;
+ let layer="";
+ if(mode==="heat"){const sc=2,img=heatImg(pts.map(p=>({px:p.x*sc,py:p.y*sc})),W*sc,H*sc,36*sc);layer=img?`<image href="${img}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>`:""}
+ else{const cl=clusterize(ctPts(),92/z,p=>[p.x,p.y]);heatH.cl=cl;layer=cl.map((c,i)=>c.n===1?`<g class="cl-pin" data-ci="${i}" tabindex="0" aria-label="1 case, ${CTN[c.pts[0].ct][1]}" transform="translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) scale(${k})"><path d="M0 0c-5-7-9-11-9-16a9 9 0 0 1 18 0c0 5-4 9-9 16z" style="fill:${CTN[c.pts[0].ct][2]}"/><circle cy="-16" r="3.2"/></g>`:`<g class="cl ${clCol(c.n)}" data-ci="${i}" data-cz="${c.x.toFixed(1)},${c.y.toFixed(1)}" tabindex="0" role="button" aria-label="${c.n} cases. Zoom in" transform="translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) scale(${k})"><circle r="${Math.min(34,13+Math.sqrt(c.n)*3).toFixed(1)}"/><text y="4" text-anchor="middle">${fmtK(c.n)}</text></g>`).join("")}
+ const pins=mode==="heat"?HOT.map((h,i)=>`<g class="hl-pin" transform="translate(${h.x} ${h.y}) scale(${k})"><circle r="11"/><text y="4" text-anchor="middle">${i+1}</text><text class="hl-n" x="${h.x>440?-16:16}" y="4" style="text-anchor:${h.x>440?"end":"start"}">${h.n} · ${h.c}</text></g>`).join(""):"";
+ const leg=mode==="heat"?`<span>Fewer cases</span><i></i><span>More cases</span>`:`<span class="clk"><b class="cl-g"></b>Under 10</span><span class="clk"><b class="cl-y"></b>10–29</span><span class="clk"><b class="cl-r"></b>30 or more</span><span class="clk"><svg width="12" height="14" viewBox="-9 -26 18 27" aria-hidden="true"><path d="M0 0c-5-7-9-11-9-16a9 9 0 0 1 18 0c0 5-4 9-9 16z" fill="var(--primary,#3B62F0)"/></svg>Single case (pin colour = crime type)</span>`;
+ return`${full?`<div class="hbackdrop" data-hfull="0" aria-hidden="true"></div>`:""}<figure class="heat ${full?"hfull":""}" ${full?'role="dialog" aria-modal="true" aria-label="Crime map, full view"':""}><div class="hhead"><figcaption>Where crime happens most · ${P.per}</figcaption><div class="hctl"><div class="hseg" role="radiogroup" aria-label="Map type">${[["heat","Heatmap"],["cluster","Cluster map"]].map(([k,l])=>`<button role="radio" aria-checked="${mode===k}" data-hm="${k}">${l}</button>`).join("")}</div><div class="hseg" role="radiogroup" aria-label="Period">${Object.entries(HOTP).map(([k,v])=>`<button role="radio" aria-checked="${(S.heatP||"ytd")===k}" data-hp="${k}">${v.lab}</button>`).join("")}</div><button class="hfbtn" data-hfull="${full?0:1}" aria-label="${full?"Minimise map":"Expand map to full width"}" title="${full?"Minimise":"Expand"}">${ic(full?"shrink":"expand",15)}</button></div></div><p class="hsum"><span><b>${P.geo.replace(/ \(.*\)/,"")}</b> FIRs geo-tagged ${P.geo.match(/\(.*\)/)[0]}</span><span>Busiest: <b>${P.busy}</b></span>${mode==="cluster"&&(S.heatCT||[]).length?`<span>Showing <b>${ctPts().length} of ${pts.length}</b> incidents</span>`:""}</p>${mode==="cluster"?ctChips(pts):""}<div class="hmapwrap"><div class="hratio" aria-hidden="true"></div><div class="lmap" data-lmap="${mode}" aria-label="Map of the Chikkadpally PS area"></div><div class="hmap hfb"><div class="hzc" role="group" aria-label="Zoom"><button data-hz="in" aria-label="Zoom in" ${z>=8?"disabled":""}>+</button><button data-hz="out" aria-label="Zoom out" ${z<=1?"disabled":""}>−</button>${z>1?`<button data-hz="reset" aria-label="Reset zoom" class="hzr">Reset</button>`:""}</div><div class="hctip" role="tooltip" hidden></div><svg viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}" preserveAspectRatio="xMidYMid ${full?"meet":"slice"}" role="img" aria-label="${mode==="heat"?"Heatmap":"Cluster map"} of crime in the Chikkadpally PS area. Hotspots: ${HOT.map(h=>h.n+" "+h.c).join(", ")}.">
+ <rect width="${W}" height="${H}" class="hl-land"/><path class="hl-park" d="M90 60h130v95H90z"/><text x="102" y="80" class="hl-lab">Indira Park</text>
+ <path class="hl-road big" d="M0 160 L640 140"/><path class="hl-road big" d="M330 0 L310 380"/><path class="hl-road" d="M120 330 L560 210"/><path class="hl-road" d="M60 230 L330 150 L600 80"/><path class="hl-road" d="M400 380 L470 0"/>
+ ${layer}
+ <path class="hl-bound" d="M40 40 L600 30 L620 350 L30 360 Z" style="stroke-width:${(1.5*k).toFixed(2)}"/>
+ ${pins}
+ </svg><p class="hfbn">Schematic view · the street map loads when map tiles are reachable</p></div></div><div class="hleg">${leg}<span class="hb"><svg width="18" height="10" aria-hidden="true"><path d="M1 5h16" stroke="currentColor" stroke-dasharray="4 3"/></svg>PS boundary (approx.)</span></div><p class="cap" style="margin-top:14px">Top hotspots</p><div class="box"><table class="dt"><thead><tr><th>Locality</th><th>Cases</th><th>Main crime</th><th>Peak time</th></tr></thead><tbody>${[...HOT].sort((a,b)=>b.c-a.c).map(h=>`<tr><td>${h.n}</td><td>${h.c}</td><td>${h.top}</td><td>${h.pk}</td></tr>`).join("")}</tbody></table></div></figure>`}
+function route(t) {
+  if(/heat ?map|hot ?spot|crime.*(area|happen|mostly|where)|where.*crime/i.test(t)) return[heatAns()];
+  if(/past cases|chart|graph|trend/i.test(t)) return chartRoute(t);
+  if(/FIR\s*999/i.test(t)) return[{k:"a",tag:"No match",tc:"t-n",title:"No matching record found",lead:"I couldn't find FIR 999/2026 in the records you can view.",rows:[["Searched","FIR 999/2026 in CCTNS"],["Result","No record found in records you can view"]],ev:ev("CCTNS FIR index","CCTNS","—","03 Nov 2026 10:52",4,"None","CCTNS connected")}];
+  if(/readiness|pending doc|diary|chargesheet|charge sheet/i.test(t))
+    return[{k:"a",tag:"Found",tc:"t-f",title:"FIR 245/2026 · Charge sheet readiness",lead:"The charge sheet is <strong>68% ready</strong>. Two items are still pending.",rows:[["Readiness","68%"],["Pending items","2"]],table:{cap:"What's still pending",head:["Item","Status"],rows:[["Statement of additional witnesses","Pending"],["Forensic report","Pending"]]},w:"FIR 245/2026 readiness",ev:ev("Completeness check","Case workspace","FIR-CKP-245-2026/RD","03 Nov 2026 10:40",4,"None","CCTNS connected","A completeness check over the FIR's required items, run against live CCTNS data.")}];
+  if(/no .*update|30 days|investigation updates/i.test(t))
+    return[{k:"a",tag:"Found",tc:"t-f",title:"Cases with no investigation update",lead:"<strong>3 of your cases</strong> haven't had a case diary update in the last 30 days.",rows:[["Period","Last 30 days"],["Filter","Cases assigned to you"]],table:{cap:"Cases without an update",head:["FIR","Last update","Days"],rows:[["118/2026","04 Oct 2026","31"],["171/2026","28 Sep 2026","37"],["203/2026","01 Oct 2026","34"]]},w:"Cases with no update in 30 days",ev:ev("Case diary dates","CCTNS","—","03 Nov 2026 10:45",4,"None","CCTNS connected")}];
+  if(/my .*cases|my pending/i.test(t))
+    return[{k:"a",tag:"Found",tc:"t-f",title:"SI Raghava Rao · your caseload",lead:"You have <strong>17 pending</strong> out of 41 assigned cases.",rows:[["Total cases","41"],["Pending cases","17"]],w:"My pending cases",ev:ev("IO caseload summary","CCTNS","—","03 Nov 2026 10:40",4,"None","CCTNS connected")}];
+  if(/\bFIR\b|245/i.test(t)) {
+    const m=t.match(/chikkadpally|panjagutta/i);
+    const ps=m?m[0][0].toUpperCase()+m[0].slice(1).toLowerCase():S.ctx&&S.ctx.ps;
+    if(ps) return[firCard(ps)];
+    if(!/IMEI|mobile/i.test(t)) return[{k:"sel"}];
+  }
+  if(/vehicle|TS\d\d[A-Z]{2}\d{4}|stolen|wanted/i.test(t))
+    return[{k:"a",tag:"Partial",tc:"t-p",title:"TS09AB1234 · Vehicle check",lead:"<strong>Match found</strong> in the stolen-vehicle register. Owner details aren't available.",rows:[["Register","Stolen vehicles (3,957 records)"],["Status","Stolen"],["Reference","VSR-2026-0412"],["Reported","28 Oct 2026"]],gap:"Owner details are not available because VAHAN data is not connected. This does not mean no owner record exists.",w:"Vehicle TS09AB1234 register match",ev:ev("Stolen-vehicle register","Vehicle register","VSR-2026-0412","03 Nov 2026 10:52",3,"VAHAN owner cross-reference","Register connected · VAHAN not connected","Exact plate match in the stolen-vehicle register, but the owner could not be confirmed because VAHAN is not connected.")}];
+  if(/IMEI|mobile/i.test(t))
+    return[{k:"a",tag:"Partial",tc:"t-p",title:"Missing mobile · IMEI 35••••••",lead:"A CCTNS record shows this handset was <strong>reported missing</strong> on 25 Oct 2026.",rows:[["FIR","118/2026"],["Station","Chikkadpally PS"],["Reported","25 Oct 2026"]],gap:"Live last-known location is not available because CEIR and operator IPDR are not connected.",w:"Missing mobile IMEI record",ev:ev("CCTNS mobile record","CCTNS","FIR-CHI-118-2026","03 Nov 2026 10:52",3,"CEIR, operator IPDR","CCTNS connected · CEIR and IPDR not connected","Matched a CCTNS missing-handset record, but live location could not be checked because CEIR and operator IPDR are not connected.")}];
+  if(/\bIO\b|caseload|pending cases/i.test(t))
+    return S.ctx?[{k:"a",tag:"Found",tc:"t-f",title:FIR[S.ctx.ps].io+" · caseload",lead:`${FIR[S.ctx.ps].io} has <strong>17 pending</strong> of 41 cases.`,rows:[["Police Station",S.ctx.ps],["Total cases","41"],["Pending cases","17"]],upd:"Pending count changed since you last viewed: 18 → 17 at 10:40",w:"IO caseload "+FIR[S.ctx.ps].io,ev:ev("IO caseload summary","CCTNS","FIR-CKP-245-2026","03 Nov 2026 10:40",4,"None","CCTNS connected")}]:[{k:"x",t:"Which FIR or officer do you mean? Try “Find FIR 245/2026”."}];
+  return[{k:"x",t:"I couldn't match that to a supported search yet. Try asking about an FIR, a vehicle number, an IMEI, or your cases."}];
+}
+
+/* ── SEND / VOICE ── */
+function send(t) {
+  t=(t||"").trim();
+  if(!t){S.err="Type a question first, or pick a suggestion.";draw();const i=$("#inp");return i&&i.focus()}
+  S.err="";S.draft="";S.voice=null;S.tab="a";
+  if(innerWidth<=820) S.side=false;
+  S.msgs.push({k:"u",t});
+  const p={k:"p",s:0};S.msgs.push(p);draw();scrollEnd();say(STEPS[0]);
+  const iv=setInterval(()=>{p.s++;if(p.s>=STEPS.length){clearInterval(iv);const r=route(t);S.msgs.splice(S.msgs.indexOf(p),1,...r);S.ev=-1;if(S.panel==="src")S.ev=-1;draw();scrollEnd();say("Answer ready. "+(r[0].title||r[0].t||"Select a Police Station."));return}say(STEPS[p.s]);draw()},420);
+}
+function scrollEnd(){const s=$("#main");if(s)s.scrollTop=s.scrollHeight}
+function startVoice(){S.voice={st:"rec"};draw();say("Listening. Speak your question, then choose Stop.");setTimeout(()=>{if(S.voice&&S.voice.st==="rec")toConf()},1600)}
+function toConf(){S.voice={st:"conf",t:"Find FIR 245/2026 and show its current status."};draw();say("Heard text ready to confirm.");$("#vt")&&$("#vt").focus()}
+
+/* ── RENDER ── */
+function curEv() {
+  let i=S.ev;
+  const a=S.msgs.map((m,j)=>m.k==="a"?j:-1).filter(j=>j>=0);
+  if(i<0)i=a[a.length-1];
+  return S.msgs[i];
+}
+function greet(){const h=new Date().getHours();return t_(h<12?"gm":h<17?"ga":"ge")}
+
+function sugPool(){return [...new Set([...FUP,...SUG.map(x=>x.q),...RECENT.flatMap(g=>g.items.map(r=>r.q)),"Find FIR 245/2026","Check vehicle TS09AB1234","Find missing mobile IMEI record","Show my pending cases","Show crime heatmap for Chikkadpally PS area"])]}
+function sugMatch(q){const w=q.toLowerCase().split(/\s+/).filter(x=>x.length>1);return sugPool().map(x=>({x,s:w.reduce((a,t)=>a+(x.toLowerCase().includes(t)?1:0),0)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s).slice(0,8).map(o=>o.x)}
+function hlq(x,q){let h=E(x);q.toLowerCase().split(/\s+/).filter(t=>t.length>1).forEach(t=>{h=h.replace(new RegExp("("+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig"),"<mark>$1</mark>")});return h}
+function chipSug(){const q=(S.draft||"").trim();const list=q?sugMatch(q):[...FUP,...SUG.map(x=>x.q)].slice(0,8);return list.length?list.map(x=>`<button type="button" class="chip" data-q="${E(x)}">${q?ic("search",12)+" "+hlq(x,q):E(x)}</button>`).join(""):`<span class="hint">No matching suggestions.</span>`}
+function sugRow(){return`<div class="srow ${S.sugOpen?"":"off"}"><button type="button" class="ib sgi ${S.sugOpen?"on":""}" data-sugt="1" aria-expanded="${S.sugOpen}" aria-controls="sugg" aria-label="${S.sugOpen?"Hide":"Show"} suggestions" data-tip="${S.sugOpen?"Hide":"Show"} suggestions">${ic("bulb",18)}</button>${S.sugOpen?`<button type="button" class="sarr l" data-sscroll="-1" aria-label="Scroll suggestions left">${ic("chevl",16)}</button><div class="sugg" id="sugg" role="list" aria-label="Suggestions">${chipSug()}</div><button type="button" class="sarr r" data-sscroll="1" aria-label="Scroll suggestions right">${ic("chevr",16)}</button>`:`<span class="hint sgh">Suggestions hidden</span>`}</div>`}
+function sugArrows(){const r=$("#sugg");if(!r)return;const l=document.querySelector(".sarr.l"),rt=document.querySelector(".sarr.r");if(!l||!rt)return;l.disabled=r.scrollLeft<=2;rt.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-2;const w=r.closest(".srow");if(w)w.classList.toggle("noov",r.scrollWidth<=r.clientWidth+2)}
+function composer(hero) {
+  return`<form class="composer ${S.err?"bad":""}" id="f" role="search" aria-label="Ask the assistant" novalidate ${hero?'style="box-shadow:var(--shadow)"':""}>
+    <label for="inp" class="sr">Ask about FIRs, cases, vehicles or records</label>
+    
+    <button type="button" class="ib mic" data-mic="1" aria-label="Speak your question" data-tip="Speak">${ic("mic")}</button>
+    <textarea id="inp" rows="1" autocomplete="off" placeholder="${hero?t_("ph"):t_("phf")}" ${S.err?'aria-invalid="true" aria-describedby="er"':""}>${E(S.draft)}</textarea>
+    <button type="submit" class="send ${S.draft.trim()?"":"idle"}" aria-label="Search" data-tip="Search">${ic("up",18)}</button>
+  </form>`;
+}
+const cmeta = () => S.err?`<div class="cmeta"><span id="er" class="err" role="alert">${S.err}</span></div>`:"";
+
+function answer(m,i) {
+  const e=m.ev, id="c"+i, n=docsFor(m).length, on=S.panel==="src"&&curEv()===m;
+  return`<div class="ab">
+    <div class="ah"><h3 id="${id}" tabindex="-1">${m.title}</h3><span class="tag ${m.tc}">${m.tag}</span></div>
+    ${m.lead?`<p class="lead">${m.lead}</p>`:""}
+    ${m.rows.length?`<div class="box"><table class="kv"><caption class="sr">${m.title} details</caption><tbody>${m.rows.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</tbody></table></div>`:""}${m.heat?heatH():""}
+    ${m.table?`<p class="cap">${m.table.cap}</p><div class="box"><table class="dt"><thead><tr>${m.table.head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${m.table.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}
+    ${m.upd?`<div class="call upd">${ic("info",16)}<span>${m.upd}</span></div>`:""}
+    ${m.gap?`<div class="call gap" role="note">${ic("alert",16)}<span><strong>Data gap.</strong> ${m.gap}</span></div>`:""}
+    ${m.note?`<div class="call note" role="note">${ic("info",16)}<span>${m.note}</span></div>`:""}
+    ${m.charts?chartsH(m.charts):""}
+    ${actsH(m,i)}
+  </div>`;
+}
+
+function actsH(m,i){const e=m.ev, n=docsFor(m).length, on=S.panel==="src"&&curEv()===m;return`<div class="acts">
+      <button class="ac src ${on?"on":""}" data-sel="${i}" aria-label="Show sources and evidence, confidence ${lab(e.conf)}">${ic("doc",16)}<span class="stx">Sources: ${E(srcLine(m))}</span>${cf(e.conf)}<b class="slab2">${lab(e.conf)}</b>${ic("chevr",16)}</button>
+      
+      ${m.w?(S.w.some(x=>x.n===m.w)?`<button class="ac icon wbtn saved" data-watch="${E(m.w)}" aria-pressed="true" aria-label="Saved as watch “${E(m.w)}”. Click to remove" data-tip="Saved as watch · click to remove">${ic("eyeok",16)}</button>`:`<button class="ac icon wbtn" data-watch="${E(m.w)}" aria-pressed="false" aria-label="Save as watch" data-tip="Save as watch">${ic("eyeplus",16)}</button>`):""}
+      <span class="acsep" aria-hidden="true"></span>
+      <button class="ac icon fb ${m.fb==="up"?"on-up":""}" data-fb="up" data-i="${i}" aria-pressed="${m.fb==="up"}" aria-label="Good response" data-tip="Good response">${ic("thumbup",16)}</button>
+      <button class="ac icon fb ${m.fb==="down"?"on-dn":""}" data-fb="down" data-i="${i}" aria-pressed="${m.fb==="down"}" aria-label="Bad response" data-tip="Bad response">${ic("thumbdn",16)}</button>
+      <button class="ac icon rd ${S.reading===i?"on":""}" data-read="${i}" aria-pressed="${S.reading===i}" aria-label="${S.reading===i?"Stop reading":"Read aloud"}" data-tip="${S.reading===i?"Stop reading":"Read aloud"}">${S.reading===i?`<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>`:ic("speak",16)}</button>
+    </div>`}
+function selPrep(m){if(m.ev)return;m.title="Two FIRs match 245/2026";m.lead="Two FIRs match <strong>245/2026</strong> in records you can view.";m.rows=Object.keys(FIR).map(p=>["FIR 245/2026 · "+p+" PS","Registered "+FIR[p].reg+", "+FIR[p].st]);m.ev=ev("FIR index search","CCTNS","FIR index · 245/2026","03 Nov 2026 10:40",5,"Records outside your access","CCTNS connected");m.w="FIR 245/2026 matches";m.srcLbl="CCTNS FIR index"}
+function selH(m,i) {
+  selPrep(m);return`<div class="ab"><p>Two FIRs match <strong>245/2026</strong> in records you can view. Which police station?</p><div class="pick">${Object.keys(FIR).map(p=>`<button class="pc" data-ps="${p}" aria-label="View FIR 245/2026 at ${p} PS"><span class="pc-b"><span class="pc-ic" aria-hidden="true">${ic("doc",16)}</span><span><b>FIR 245/2026 · ${p} PS</b><span>Registered ${FIR[p].reg}</span><span>${FIR[p].st}</span></span></span></button>`).join("")}</div>${actsH(m,i)}</div>`;
+}
+
+function hero() {
+  const pend=17, stale=3;
+  return`<div class="hero">
+    <div class="hero-mark" aria-hidden="true">${LOGO(30)}</div>
+    <h2>${greet()}, <span class="nm">${ROLE.name}</span></h2>
+    <p class="sub">${t_("sub")}</p>
+    ${composer(true)}
+    ${cmeta()}
+    <div class="sugbar"><button class="sugt" data-sugt="1" aria-expanded="${S.sugOpen}" aria-controls="sugs">${ic(S.sugOpen?"eyeoff":"bulb",15)}<span>${t_(S.sugOpen?"hs":"ss")}</span>${ic("chev",14)}</button></div>
+    <div class="sugs" id="sugs" role="list" aria-label="Suggestions" ${S.sugOpen?"":"hidden"}>${SUG.map(s=>`<button class="sug" role="listitem" data-q="${E(s.q)}">${ic(s.i,18)}<span><b>${s.h}</b><span>${s.s}</span></span></button>`).join("")}</div>
+    <div class="stats"><button class="stat" data-q="Show my pending cases"><b>${pend}</b> pending cases</button><button class="stat" data-q="Which cases have not received investigation updates in 30 days?"><b>${stale}</b> with no update in 30 days</button></div>
+  </div>`;
+}
+
+function thread() {
+  const lastA = S.msgs.map(m=>m.k).lastIndexOf("a");
+  return`<div class="col">${S.msgs.map((m,i)=>{
+    if(m.k==="u") {const r=m._s?"":" rise";m._s=1;return`<div class="turn mu${r}"><p class="bubble"><span class="sr">You asked: </span>${E(m.t)}</p></div>`;}
+    const inner = m.k==="a"?answer(m,i):m.k==="sel"?selH(m,i):m.k==="x"?`<div class="ab"><p>${m.t}</p></div>`:`<div class="ab"><p class="thinking"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="shim">${STEPS[m.s]||STEPS[3]}…</span><span class="stepc">${Math.min(m.s+1,4)} of 4</span></p></div>`;
+    const r=m._s?"":" rise";m._s=1;
+    return`<div class="turn ma${r}"><span class="mark" aria-hidden="true">${LOGO(16)}</span>${inner}</div>`;
+  }).join("")}
+
+  </div>`;
+}
+
+function voiceH() {
+  const v=S.voice; if(!v) return"";
+  if(v.st==="rec") return`<div class="voice" role="group" aria-label="Voice input"><p class="thinking" style="padding:0 0 10px"><span class="pulse" style="background:var(--bad)" aria-hidden="true"></span><strong style="color:var(--fg)">Listening…</strong> Speak your question.</p><button class="btn p" data-stop="1">Stop</button></div>`;
+  return`<div class="voice" role="group" aria-labelledby="vh"><h2 id="vh" style="font-size:.95rem;font-weight:600">Check what was heard</h2><label for="vt" class="hint">You can edit it before searching</label><textarea id="vt" rows="2">${E(v.t)}</textarea><div class="row"><button class="btn p" data-conf="1">Search this</button><button class="btn" data-rec="1">Record again</button><button class="btn" data-cancel="1">Cancel</button></div></div>`;
+}
+
+function watchesH() {
+  return`<div class="col"><button class="backb" data-tab="a" aria-label="${S.msgs.length?"Back to the conversation":"Back to the home page"}">${ic("chevl",16)} Back</button><div class="pg-h"><h2>Watches</h2><span class="tag t-u">${S.w.filter(w=>w.on).length} active</span></div>
+  <p style="color:var(--fg2)">Standing searches. You're notified when new records match.</p>
+  ${S.w.length?`<ul class="wl">${S.w.map((w,i)=>`<li><div class="wi"><b>${E(w.n)}</b><span class="hint">${w.fir?`<span class="mono">${w.fir}</span> · `:""}${E(w.last||"Just created")}</span></div><span class="tag ${(w.hits||0)>0?"t-f":"t-n"}">${w.hits||0} hit${w.hits!==1?"s":""}</span><button class="sw-t" role="switch" aria-checked="${w.on}" aria-label="${E(w.n)} active" data-tog="${i}"></button><button class="ib" data-del="${i}" aria-label="Delete ${E(w.n)}" title="Delete">${ic("trash",16)}</button></li>`).join("")}</ul>`:`<p class="hint" style="margin-top:20px">No watches yet. Use “Save as watch” under any answer.</p>`}
+  </div>`;
+}
+
+function srcLine(m){if(m.srcLbl)return m.srcLbl;const d=docsFor(m).map(k=>DOCD[k]).filter(Boolean);const e=m.ev;const parts=[...new Set([...d.map(x=>x.sys),...d.map(x=>x.id)])];return (parts.length?parts:[e.sys,e.id]).filter(Boolean).join(" · ")}
+function srcPanel() {
+  const m=curEv();
+  if(!m) return`<p class="hint">Ask a question to see where each answer comes from.</p>`;
+  const d=docsFor(m), e=m.ev;
+  return`<p class="hint">For: ${E(String(m.title).replace(/<[^>]+>/g,""))}</p>
+    <h3>Confidence</h3><p class="pconf">${cf(e.conf)} <b>${lab(e.conf)}</b></p><p class="cwhy">${E(whyFor(e))}</p><ul class="cscale">${CSCALE.map(([v,l,d])=>`<li class="${v===e.conf?"on":""}"><b>${l}</b><span>${d}</span></li>`).join("")}</ul>
+    <h3>Sources</h3>
+    ${d.length?`<div class="doc-l">${d.map(k=>`<button class="doc-c" data-doc="${k}"><span class="doc-ic">${ic("doc",16)}</span><span class="dtx"><b>${DOCD[k].t}</b><small>${DOCD[k].sys} · retrieved ${DOCD[k].ts}</small></span>${ic("chevr",16)}</button>`).join("")}</div>`:`<p class="hint">No linked document for this answer.</p>`}
+    <h3>Evidence</h3>
+    <div class="doc-l"><div class="evc"><span class="doc-ic">${ic("shield",16)}</span><span class="dtx"><b>${E(e.src)}</b><small>${E(e.sys)} · <span class="mono">${E(e.id)}</span></small><small>${E(e.ts)} · ${E(e.av)}</small></span></div></div>
+    <h3>Not searched</h3><p class="hint">${E(e.ns)}</p>`;
+}
+
+function accPanel() {
+  const dis=SYS.filter(s=>s.st==="t-r").length;
+  return`<p style="font-weight:600">${ROLE.lab} · ${ROLE.ps}</p><p class="hint" style="margin-bottom:8px">Role-bound access, confirmed by system policy.</p>
+  <h3>Connected systems</h3>
+  ${SYS.map(s=>`<div class="sys"><span><span>${s.n}</span><span class="hint">${s.w}</span></span><span class="tag ${s.st}">${s.sl}</span></div>`).join("")}
+  <h3>Your permissions</h3>
+  ${PERM.map(p=>`<div class="sys"><span>${p[0]}</span><span class="tag ${p[1]}">${p[2]}</span></div>`).join("")}
+  ${dis?`<div class="call gap">${ic("alert",16)}<span><strong>${dis} sources not connected.</strong> Gaps are flagged in answers. Contact SP Tech Cell (ext 2240) to request access.</span></div>`:""}`;
+}
+
+const NT = {watch:{l:"Watch",i:"eye",c:"nt-w"}, case:{l:"Case",i:"file",c:"nt-c"}, system:{l:"System",i:"gear",c:"nt-s"}};
+function notifPop() {
+  const u=S.notes.filter(n=>n.unread).length, f=S.nf||"all";
+  const tabs=[["all","All"],["watch","Watches"],["system","System"]];if(S.nf==="case")S.nf="all";
+  const list=S.notes.filter(n=>f==="all"||n.ty===f);
+  return`<div class="npop" role="dialog" aria-label="Notifications"><div class="nh"><h2>Notifications</h2>${u?`<button class="lnk" data-notif="markall">Mark all read</button>`:`<span class="hint">All caught up</span>`}</div>
+  <div class="nf" role="tablist" aria-label="Filter notifications">${tabs.map(t=>{const c=S.notes.filter(n=>(t[0]==="all"||n.ty===t[0])&&n.unread).length;return`<button role="tab" aria-selected="${f===t[0]}" data-nf="${t[0]}">${t[0]!=="all"?ic(NT[t[0]].i,13):""}${t[1]}${c?`<span class="nfc">${c}</span>`:""}</button>`}).join("")}</div>
+  <div class="nlist">${list.length?list.map(n=>{const T=NT[n.ty];return`<div class="ni ${n.unread?"unread":""}"><span class="nti ${T.c}" aria-hidden="true">${ic(T.i,15)}</span><div style="min-width:0;flex:1"><span class="ntl ${T.c}">${T.l}</span><b>${E(n.n)}</b><p>${E(n.detail)} · ${E(n.ts)}</p><div class="row"><button class="lnk" data-notif-view="${n.id}">View</button>${n.unread?`<button class="lnk" style="color:var(--fg3)" data-notif-dismiss="${n.id}">Mark read</button>`:""}</div></div>${n.unread?`<span class="dot" aria-label="Unread"></span>`:""}</div>`}).join(""):`<p class="hint" style="padding:20px 16px;text-align:center">No ${tabs.find(t=>t[0]===f)[1].toLowerCase()} notifications.</p>`}</div></div>`;
+}
+
+function draw() {
+  const unread=S.notes.filter(n=>n.unread).length;
+  const keep=document.activeElement&&document.activeElement.id;
+  const st=$("#main")?$("#main").scrollTop:0;
+  const dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);
+  const empty=S.tab==="a"&&!S.msgs.length;
+
+  $("#root").innerHTML=`<div class="app ${S.side?"side-open":""}">
+    <div class="scrim" data-side="0"></div>
+    <nav class="side" aria-label="Main">
+      <div class="brand"><span class="mark" aria-hidden="true">${LOGO(18)}</span><span class="bt"><strong>Agentic OS</strong><small>${E(t_("title"))}</small></span><button class="ib" data-side="0" aria-label="Close sidebar" title="Close sidebar">${ic("side")}</button></div>
+      <button class="nv new" data-new="1">${ic("plus",16)}${t_("nw")}</button><hr class="sdiv">
+      <button class="nv nv-watch" data-tab="w" ${S.tab==="w"?'aria-current="page"':""}><span class="eyeic">${ic("eye",16)}</span>${t_("wa")}<span class="ct">${S.w.filter(w=>w.on).length}</span></button>
+      <div class="recent ${S.sideAnim?"anim":""}">${recentH()}</div>
+      <div class="side-foot">
+        <div class="me"><button class="av photo tip-up" data-photo="1" aria-label="Change photo of ${ROLE.name}" data-tip="Change photo">${S.photo?`<img src="${S.photo}" alt="">`:AVATAR}<span class="cam" aria-hidden="true">${ic("camera",11)}</span></button><div><strong>${ROLE.name}</strong><span>${ROLE.rank}</span></div></div>
+      </div>
+    </nav>
+
+    <div class="main">
+      <header class="top ${S.scrolled?"scrolled":""}">
+        ${S.side?"":`<button class="ib" data-side="1" aria-label="Open sidebar" title="Open sidebar">${ic("side")}</button><button class="ib" data-new="1" aria-label="New search" title="New search">${ic("plus")}</button>`}
+        <h1>${S.tab==="w"?t_("wa"):S.editTitle?`<input id="ttl" class="ttl-in" value="${E(S.pageName||t_("title"))}" maxlength="40" aria-label="Page name. Press Enter to save, Escape to cancel">`:`<button class="ttl" data-ttl="1" data-tip="Rename" aria-label="Rename page: ${E(S.pageName||t_("title"))}"><span>${E(S.pageName||t_("title"))}</span>${ic("edit",14)}</button>`} <small>${ROLE.ps}</small></h1>
+        <span class="sp"></span>
+        <div class="lwrap"><button class="lbtn" data-lang-t="1" aria-haspopup="listbox" aria-expanded="${!!S.langOpen}" aria-label="${t_("lang")}: ${LANGS.find(l=>l[0]===S.lang)[1]}">${ic("globe",16)}<span>${LANGS.find(l=>l[0]===S.lang)[1]}</span>${ic("chev",14)}</button>${S.langOpen?`<ul class="lmenu" role="listbox" aria-label="${t_("lang")}">${LANGS.map(l=>`<li><button role="option" aria-selected="${l[0]===S.lang}" data-lang="${l[0]}"><span class="lcode">${l[2]}</span>${l[1]}${l[0]===S.lang?ic("tick",15):""}</button></li>`).join("")}</ul>`:""}</div>
+        <button class="ib" data-theme-t="1" aria-label="Switch to ${dark?"light":"dark"} theme" data-tip="${dark?"Light":"Dark"} theme">${ic(dark?"sun":"moon")}</button>
+        <div class="nwrap"><button class="ib" data-notif="toggle" aria-expanded="${S.notifOpen}" aria-label="Notifications, ${unread} unread" ${S.notifOpen?"":`data-tip="${unread?unread+" unread notification"+(unread>1?"s":""):"No new notifications"}"`}>${ic("bell")}${unread?`<span class="badge" aria-hidden="true">${unread}</span>`:""}</button>${S.notifOpen?notifPop():""}</div>
+        <button class="ib tip-r" data-logout="1" aria-label="Log out" data-tip="Log out">${ic("logout")}</button>
+      </header>
+
+      <main id="main" class="scroll" tabindex="-1">
+        ${S.tab==="w"?watchesH():empty&&!S.voice?hero():thread()}
+      </main>
+
+      ${S.tab==="a"&&(!empty||S.voice)?`<div class="cwrap">${voiceH()}${S.voice?"":sugRow()+composer(false)+cmeta()}</div>`:""}
+    </div>
+
+    ${S.panel?`<aside class="panel ${S.panelWas===S.panel?"":"rise"}" aria-labelledby="ph"><div class="ph"><h2 id="ph">${S.panel==="src"?"Sources &amp; evidence":"Access &amp; systems"}</h2><button class="ib" data-panel="0" aria-label="Close panel">${ic("x")}</button></div><div class="pb">${S.panel==="src"?srcPanel():accPanel()}</div></aside>`:""}
+  </div>`;
+
+  S.panelWas=S.panel; if(S.sideAnim) setTimeout(()=>{S.sideAnim=false},50);
+  l10nAOS(); try{initHeatMaps()}catch(_){} sugArrows(); {const sg=$("#sugg"); if(sg) sg.addEventListener("scroll",sugArrows,{passive:true});}
+  const m=$("#main"); if(m) m.scrollTop=st;
+  grow();
+  if(keep){const k=document.getElementById(keep);k&&k.focus&&k.focus()}
+}
+function grow(){const i=$("#inp");if(!i)return;i.style.height="auto";i.style.height=Math.min(i.scrollHeight,200)+"px"}
+
+/* ── EVENTS ── */
+document.addEventListener("submit",e=>{if(e.target.id==="f"){e.preventDefault();send($("#inp").value)}});
+function commitTitle(save){
+  if(!S.editTitle) return;
+  const i=$("#ttl"), v=i?i.value.trim():"";
+  S.editTitle=false;
+  if(save){ const old=S.pageName; S.pageName=v&&v!==t_("title")?v:null; if(S.pageName!==old) toast(S.pageName?`Renamed to “${E(S.pageName)}”`:"Name reset to default",false,"edit"); }
+  draw(); const b=$("[data-ttl]"); b&&b.focus();
+}
+document.addEventListener("focusout",e=>{ if(e.target.id==="ttl") commitTitle(true); });
+document.addEventListener("keydown",e=>{
+  if(e.target.id==="ttl"){ if(e.key==="Enter"){e.preventDefault();commitTitle(true)} else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();commitTitle(false)} return; }
+  if(e.target.id==="inp"&&e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(e.target.value)}
+  if(e.key==="Escape"){if(S.langOpen){S.langOpen=false;draw();const b=$("[data-lang-t]");b&&b.focus()}else if(S.notifOpen){S.notifOpen=false;draw()}else if(S.panel){S.panel=null;draw()}else if(S.side&&innerWidth<=820){S.side=false;draw()}}
+});
+document.addEventListener("input",e=>{
+  if(e.target.id==="inp"){S.draft=e.target.value;grow();{const sg=$("#sugg");if(sg){sg.innerHTML=chipSug();sg.scrollLeft=0;l10nAOS();sugArrows()}}const sb=$(".send");sb&&sb.classList.toggle("idle",!S.draft.trim());if(S.err){S.err="";const f=$("#f");f&&f.classList.remove("bad");const er=$("#er");er&&er.remove()}}
+  if(e.target.id==="vt"&&S.voice) S.voice.t=e.target.value;
+  if(e.target.classList&&e.target.classList.contains("rskwin")){S.rsf.kw=e.target.value;S.sideAnim=false;draw();const f=document.querySelector(".rskwin");if(f){f.focus({preventScroll:true});try{f.setSelectionRange(f.value.length,f.value.length)}catch(_){}}}
+});
+
+document.addEventListener("click",e=>{
+  if(S.notifOpen&&!e.target.closest(".nwrap")){S.notifOpen=false;draw();return}
+  if(S.langOpen&&!e.target.closest(".lwrap")){S.langOpen=false;draw();return}
+  if(S.rsfOpen&&!e.target.closest(".rswrap")){S.rsfOpen=false;S.sideAnim=false;draw();if(!e.target.closest("button"))return}
+  {const rb=e.target.closest("[data-rsf],[data-rsfset],[data-rskwset],[data-rskwmore],[data-rsfclear]");if(rb){S.sideAnim=false;if(rb.dataset.rsf){S.rsfOpen=!S.rsfOpen;draw();const f=document.querySelector(S.rsfOpen?'.rspop .rskwin':'.rsfb');f&&f.focus({preventScroll:true})}else if(rb.dataset.rsfset){const[kk,v]=rb.dataset.rsfset.split(":");S.rsf[kk]=v;draw();const f=document.querySelector(`[data-rsfset="${rb.dataset.rsfset}"]`)||document.querySelector('.rsfb');f&&f.focus({preventScroll:true})}else if(rb.hasAttribute("data-rskwmore")){S.rskwMore=!S.rskwMore;draw();const f=document.querySelector('.rskwmore')||document.querySelector('.rskwin');f&&f.focus({preventScroll:true})}else if(rb.hasAttribute("data-rskwset")){const w=rb.dataset.rskwset;S.rsf.kw=(w&&S.rsf.kw.toLowerCase()===w.toLowerCase())?"":w;draw();const f=document.querySelector('.rskwin')||document.querySelector('.rsfb');f&&f.focus({preventScroll:true})}else{S.rsf={d:"any",st:"any",ty:"any",kw:""};draw();const f=document.querySelector('.rsfb');f&&f.focus({preventScroll:true})}return}}
+  const t=e.target.closest("[data-notif],[data-notif-view],[data-notif-dismiss],[data-tab],[data-q],[data-ps],[data-mic],[data-stop],[data-conf],[data-rec],[data-cancel],[data-watch],[data-tog],[data-del],[data-sel],[data-doc],[data-side],[data-new],[data-panel],[data-theme-t],[data-copy],[data-toast-go],[data-logout],[data-sugt],[data-lang-t],[data-lang],[data-ttl],[data-photo],[data-fb],[data-read],[data-nf],[data-sscroll],[data-rc],[data-hp],[data-hm],[data-hfull],[data-hz],[data-cz],[data-ct]");
+  if(!t) return;
+  const g=a=>t.dataset[a];
+
+  if(g("doc")!==undefined)      { e.preventDefault(); return openDoc(g("doc"),t); }
+  if(g("notif")==="toggle")     { S.notifOpen=!S.notifOpen; draw(); return; }
+  if(g("notif")==="markall")    { S.notes.forEach(n=>n.unread=false); S.notifOpen=true; draw(); say("All notifications marked as read."); return; }
+  if(g("notifView")!==undefined){ openNotifPopup(g("notifView")); return; }
+  if(g("notifDismiss")!==undefined){ const n=S.notes.find(x=>x.id===g("notifDismiss")); if(n)n.unread=false; S.notifOpen=true; draw(); return; }
+
+  if(g("side")!==undefined)     { S.side=g("side")==="1"; if(S.side)S.sideAnim=true; draw(); return; }
+  if(g("ct"))                   { const v=g("ct");let f=[...(S.heatCT||[])];if(v==="all")f=[];else f=f.includes(v)?f.filter(x=>x!==v):[...f,v];if(f.length===CTY.length)f=[];S.heatCT=f;draw();const b=document.querySelector(`[data-ct="${v}"]`);b&&b.focus({preventScroll:true});return; }
+  if(g("hz"))                   { const W=640,H=380,Z=S.hz||{z:1,cx:W/2,cy:H/2},v=g("hz");S.hz=v==="reset"?null:{...Z,z:v==="in"?Math.min(8,Z.z*2):Math.max(1,Z.z/2)};if(S.hz&&S.hz.z===1)S.hz=null;draw();const b=document.querySelector(`[data-hz="${v==="reset"?"in":v}"]`);b&&!b.disabled&&b.focus({preventScroll:true});return; }
+  if(g("cz"))                   { const[x,y]=g("cz").split(",").map(Number),Z=S.hz||{z:1};S.hz={z:Math.min(8,Z.z*2),cx:x,cy:y};draw();return; }
+  if(g("hm"))                   { S.hz=null; S.heatM=g("hm"); draw(); const b=document.querySelector(`[data-hm="${g("hm")}"]`); b&&b.focus({preventScroll:true}); return; }
+  if(t.hasAttribute("data-hfull")){ S.heatFull=g("hfull")==="1"; draw(); const b=document.querySelector(".hfbtn"); b&&b.focus({preventScroll:true}); return; }
+  if(g("hp"))                   { S.heatP=g("hp"); draw(); const b=document.querySelector(`[data-hp="${g("hp")}"]`); b&&b.focus({preventScroll:true}); return; }
+  if(g("rc")!==undefined)       { return openChat(g("rc")); }
+  if(g("new"))                  { S.hist[S.chatId]=S.msgs;S.hist.__new=[];S.chatId="__new";S.pageName=null;S.msgs=[];S.ctx=null;S.ev=-1;S.voice=null;S.err="";S.draft="";S.tab="a";if(S.panel==="src")S.panel=null;if(S.reading!=null){try{speechSynthesis.cancel()}catch(_){}S.reading=null}if(innerWidth<=820)S.side=false;draw();$("#inp")&&$("#inp").focus();return; }
+  if(g("panel")!==undefined)    { S.panel=g("panel")==="0"?null:g("panel"); if(innerWidth<=820)S.side=false; draw(); return; }
+  if(g("themeT"))               { const r=document.documentElement,dk=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches); r.dataset.theme=dk?"light":"dark"; draw(); return; }
+  if(g("tab"))                  { S.tab=g("tab"); S.notifOpen=false; if(innerWidth<=820)S.side=false; draw(); const m=$("#main"); m&&m.focus(); return; }
+  if(g("q"))                    { const q=g("q"); S.draft=q; S.err=""; if(S.tab!=="a")S.tab="a"; if(innerWidth<=820)S.side=false; S.notifOpen=false; draw(); const i=$("#inp"); if(i){grow(); i.focus(); i.setSelectionRange(q.length,q.length); const f=$("#f"); } say("Suggestion added to the search box. Edit it, then press Search."); return; }
+  if(g("ps"))                   { if(S.panel==="src"&&curEv()&&curEv().k==="sel"){S.panel=null}S.ev=-1; S.msgs=S.msgs.filter(m=>m.k!=="sel"); S.msgs.push(firCard(g("ps"))); draw(); scrollEnd(); say("Opened FIR 245/2026 at "+g("ps")+" Police Station."); return; }
+  if(g("mic")!==undefined)      return startVoice();
+  if(g("stop")!==undefined)     return toConf();
+  if(g("conf")!==undefined)     return send($("#vt").value);
+  if(g("rec")!==undefined)      return startVoice();
+  if(g("cancel")!==undefined)   { S.voice=null; draw(); return $("#inp")&&$("#inp").focus(); }
+  if(g("sel"))                  { const i=+g("sel"); if(S.panel==="src"&&curEv()===S.msgs[i]){S.panel=null}else{S.ev=i;S.panel="src"} draw(); return; }
+  if(g("copy"))                 {
+    const m=S.msgs[+g("copy")]; const txt=m.title+"\n"+m.rows.map(r=>r[0]+": "+r[1]).join("\n");
+    const set=(tip,icn)=>{t.dataset.tip=tip;t.innerHTML=ic(icn,16);t.classList.add("tip-on")};
+    const reset=()=>setTimeout(()=>{t.dataset.tip="Copy";t.innerHTML=ic("copy",16);t.classList.remove("tip-on")},1600);
+    const ok=()=>{set("Copied","tick");say("Answer copied.");reset()};
+    const no=()=>{set("Copy unavailable","copy");reset()};
+    try{navigator.clipboard.writeText(txt).then(ok,no)}catch(_){no()}
+    return;
+  }
+  if(g("watch")) {
+    const w=g("watch"), k=S.w.findIndex(x=>x.n===w);
+    if(k>=0){ S.w.splice(k,1); draw(); toast(`Removed “${E(w)}” from watches`); say("Watch removed."); }
+    else { S.w.unshift({n:w,on:true,hits:0,last:"Just created"}); draw(); const nw=$(".nv-watch"); if(nw){nw.classList.add("bump");setTimeout(()=>nw.classList.remove("bump"),900)} toast(`Saved as “${E(w)}”`,true); say("Saved as watch: "+w); }
+    const b=document.querySelector(`[data-watch="${CSS.escape(w)}"]`); b&&b.focus();
+    return;
+  }
+  if(g("nf"))    { S.nf=g("nf"); S.notifOpen=true; draw(); const b=$(`[data-nf="${S.nf}"]`); b&&b.focus(); return; }
+  if(g("fb"))    { const m=S.msgs[+g("i")], v=g("fb"); m.fb=m.fb===v?null:v; draw(); if(m.fb){toast(m.fb==="up"?"Thanks — glad this helped":"Thanks — this feedback helps improve answers",false,m.fb==="up"?"thumbup":"thumbdn")} say(m.fb?"Feedback recorded.":"Feedback removed."); const b=$(`[data-fb="${v}"][data-i="${g("i")}"]`); b&&b.focus(); return; }
+  if(g("read")!==undefined) { readOut(+g("read")); return; }
+  if(g("photo")) { $("#photoIn").click(); return; }
+  if(g("ttl"))   { S.editTitle=true; draw(); const i=$("#ttl"); if(i){i.focus();i.select()} return; }
+  if(g("sscroll")) { const r=$("#sugg"); if(r) r.scrollBy({left:(+g("sscroll"))*260,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); return; }
+  if(g("sugt"))  { S.sugOpen=!S.sugOpen; draw(); const b=$("[data-sugt]"); b&&b.focus(); say(S.sugOpen?"Suggestions shown.":"Suggestions hidden."); return; }
+  if(g("langT")) { S.langOpen=!S.langOpen; draw(); const f=$(S.langOpen?".lmenu [aria-selected=true]":"[data-lang-t]"); f&&f.focus(); return; }
+  if(g("lang"))  { S.lang=g("lang"); S.langOpen=false; document.documentElement.lang=S.lang; draw(); const b=$("[data-lang-t]"); b&&b.focus(); say("Language changed to "+LANGS.find(l=>l[0]===S.lang)[1]); return; }
+  if(g("logout")) { return openDlg("Log out?",`<p style="color:var(--fg2)">You'll be signed out of Agentic OS on this device. Your watches and history stay saved.</p>`,()=>{say("Logging out is outside this prototype.");toast("Logging out is outside this prototype")},"Log out",t); }
+  if(g("toastGo")) { S.tab="w"; hideToast(); draw(); return; }
+  if(g("tog")) { const w=S.w[+g("tog")]; w.on=!w.on; draw(); say(w.n+(w.on?" is active.":" is paused.")); return; }
+  if(g("del")) { const i=+g("del"); return openDlg("Delete this watch?",`<p style="color:var(--fg2)">“${E(S.w[i].n)}” will stop sending notifications. This can't be undone.</p>`,()=>{S.w.splice(i,1);draw();say("Watch deleted.")},"Delete watch",t,true); }
+});
+
+function readOut(i){
+  const sy=window.speechSynthesis;
+  if(!sy||typeof SpeechSynthesisUtterance==="undefined"){toast("Read aloud isn't available in this browser",false,"speak");return}
+  if(S.reading===i){sy.cancel();S.reading=null;draw();say("Stopped reading.");return}
+  sy.cancel();
+  const m=S.msgs[i], tmp=document.createElement("div"); tmp.innerHTML=m.lead||"";
+  let txt=m.title+". "+tmp.textContent+" "+m.rows.map(r=>r[0]+": "+r[1]).join(". ")+".";
+  if(m.table) txt+=" "+m.table.cap+". "+m.table.rows.map(r=>r.join(", ")).join(". ")+".";
+  if(m.gap) txt+=" Data gap. "+m.gap;
+  const u=new SpeechSynthesisUtterance(txt.replace(/·/g,","));
+  u.lang="en-IN"; u.rate=1;
+  const end=()=>{if(S.reading===i){S.reading=null;draw()}};
+  u.onend=end; u.onerror=end;
+  S.reading=i; draw(); sy.speak(u); say("Reading answer aloud.");
+}
+let toastT;
+function toast(msg,go,icn){
+  let el=document.getElementById("toast");
+  if(!el){el=document.createElement("div");el.id="toast";document.body.appendChild(el)}
+  el.innerHTML=`${ic(icn||(go?"eyeok":"eye"),16)}<span>${msg}</span>${go?`<button data-toast-go="1">View watches</button>`:""}`;
+  el.className="show";
+  clearTimeout(toastT); toastT=setTimeout(hideToast,3500);
+}
+function hideToast(){const el=document.getElementById("toast");if(el)el.className=""}
+
+function openNotifPopup(id) {
+  const n=S.notes.find(x=>x.id===id); if(!n||!n.popup) return;
+  n.unread=false; S.notifOpen=false; draw();
+  const p=n.popup, d=document.createElement("dialog");
+  d.setAttribute("aria-labelledby","nh");
+  d.innerHTML=`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><h2 id="nh">${E(n.n)}</h2><button class="ib" id="nimc" aria-label="Close" style="margin:-6px -8px 0 0">${ic("x")}</button></div><p class="hint" style="margin-bottom:12px">${E(n.ts)} · <span class="tag ${p.tag}">${E(p.tagLabel)}</span></p>${p.rows.map(r=>`<div class="mrow"><span>${E(r[0])}</span><span>${E(r[1])}</span></div>`).join("")}<div class="dfoot"><button class="btn p" id="nimok">Done</button></div>`;
+  $("#dlg").appendChild(d); d.showModal();
+  const close=()=>{d.close();d.remove()};
+  d.addEventListener("cancel",e=>{e.preventDefault();close()});
+  d.querySelector("#nimc").onclick=close; d.querySelector("#nimok").onclick=close;
+  d.querySelector("#nimok").focus();
+  say("Notification detail opened.");
+}
+
+function openDlg(h,body,onOk,okL,opener,danger){
+  const d=document.createElement("dialog"); d.setAttribute("aria-labelledby","dh");
+  d.innerHTML=`<h2 id="dh">${h}</h2>${body}<div class="dfoot"><button class="btn" id="dc">Cancel</button><button class="btn p" id="dok" ${danger?'style="background:var(--bad);color:#fff"':""}>${okL}</button></div>`;
+  $("#dlg").appendChild(d); d.showModal();
+  const close=()=>{d.close();d.remove();opener&&opener.focus&&opener.focus()};
+  d.addEventListener("cancel",e=>{e.preventDefault();close()});
+  d.querySelector("#dc").onclick=close;
+  d.querySelector("#dok").onclick=()=>{if(onOk(d)!==false)close()};
+  (d.querySelector("input")||d.querySelector("#dc")).focus();
+}
+
+document.addEventListener("scroll",e=>{if(e.target.id==="main"){S.scrolled=e.target.scrollTop>4;const t=$(".top");t&&t.classList.toggle("scrolled",S.scrolled)}},true);
+let lastW=innerWidth;
+addEventListener("resize",()=>{const w=innerWidth;if((lastW>820)!==(w>820)){S.side=w>820;draw()}lastW=w});
+matchMedia("(prefers-color-scheme: dark)").addEventListener&&matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>draw());
+
+$("#photoIn").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0]; if(!f) return;
+  if(!/^image\//.test(f.type)){toast("Choose an image file",false,"camera");return}
+  const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),z=160,m=Math.min(im.width,im.height);c.width=c.height=z;c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,z,z);S.photo=c.toDataURL("image/jpeg",.88);try{localStorage.setItem("ao-photo",S.photo)}catch(_){}draw();toast("Profile photo updated",false,"camera");say("Profile photo updated.")};im.src=r.result};
+  r.readAsDataURL(f); e.target.value="";
+});
+init(); draw();
+</script>
+<script>
+/* keep the page frame fixed: only the conversation area scrolls */
+(function(){const fix=el=>{if(el&&(el.scrollTop||el.scrollLeft)){el.scrollTop=0;el.scrollLeft=0}};
+document.addEventListener("scroll",e=>{const t=e.target;if(t===document||t===document.documentElement||t===document.body){fix(document.documentElement);fix(document.body);return}
+ if(t.classList&&(t.classList.contains("app")||t.classList.contains("main")||t.classList.contains("cwrap")||t.classList.contains("top")||t.classList.contains("hero-wrap")))fix(t)},true);})();
+</script>
+<script>
+/* cluster hover details (schematic map) */
+(function(){const tip=(el,show)=>{const w=el.closest(".hmapwrap");if(!w)return;const t=w.querySelector(".hctip");if(!t)return;if(!show){t.hidden=true;return}
+ const c=(heatH.cl||[])[+el.dataset.ci];if(!c)return;t.innerHTML=clInfo(c);t.hidden=false;const r=el.getBoundingClientRect(),wr=w.getBoundingClientRect();
+ let x=r.left+r.width/2-wr.left,y=r.top-wr.top-8;t.style.left="0px";t.style.top="0px";const tw=t.offsetWidth,th=t.offsetHeight;x=Math.max(6,Math.min(wr.width-tw-6,x-tw/2));if(y-th<4)y=r.bottom-wr.top+8+th;t.style.left=x+"px";t.style.top=(y-th)+"px"};
+ document.addEventListener("mouseover",e=>{const el=e.target.closest&&e.target.closest("[data-ci]");if(el)tip(el,true)});
+ document.addEventListener("mouseout",e=>{const el=e.target.closest&&e.target.closest("[data-ci]");if(el&&!el.contains(e.relatedTarget))tip(el,false)});
+ document.addEventListener("focusin",e=>{const el=e.target.closest&&e.target.closest("[data-ci]");if(el)tip(el,true)});
+ document.addEventListener("focusout",e=>{const el=e.target.closest&&e.target.closest("[data-ci]");if(el)tip(el,false)});
+ document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.cz){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});})();
+</script>
+
+
+</body></html>
